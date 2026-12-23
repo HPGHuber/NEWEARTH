@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de" data-repo="HPGHuber/NEWEARTH">
+<head>
+<meta charset="utf-8">
+<title>Feuerwehrplan Geldsystem</title>
+<meta name="claude:search" content="Open crisis plan for a collapse or hack of the euro and fiat payment system, with the transition to NECO. Visitors step through the plan from hour 0 to month 9, see who is responsible for what, and take on tasks. A public coordination board in German and English, red, yellow and blue by phase.">
+<meta name="description" content="Offener Krisenplan: Wer tut was, wenn das Geldsystem ausfällt, und wie der Übergang zu NECO aussieht.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-phase="I">
+<a class="skip" href="#plan"><span lang="de">Zum Plan</span><span lang="en">Skip to the plan</span></a>
+<p id="status" class="band"><strong id="status-text">Kein Krisenfall. Diese Seite ist ein Konzept und eine Übung.</strong>
+<span lang="de">Unabhängiges Bürgerprojekt. Keine der genannten Institutionen hat es beauftragt oder bestätigt.</span><span lang="en">Independent citizens’ project. None of the institutions named has commissioned or confirmed it.</span></p>
+<header class="band">
+  <a class="brand" href="#plan">NEWEARTH</a>
+  <nav class="scroll">
+    <a href="#tafel"><span lang="de">Wer macht was</span><span lang="en">Who does what</span></a>
+    <a href="#neco"><span lang="de">Übergang zu NECO</span><span lang="en">Transition to NECO</span></a>
+    <a href="#luecken"><span lang="de">Offene Punkte</span><span lang="en">Open issues</span></a>
+    <a href="#akteure"><span lang="de">Akteure</span><span lang="en">Actors</span></a>
+    <a href="#mitmachen"><span lang="de">Mitmachen</span><span lang="en">Take part</span></a>
+  </nav>
+  <button id="lang" type="button">English</button>
+</header>
+<main>
+<section id="plan" class="band field">
+  <h1><span lang="de">Feuerwehrplan für das Geldsystem</span><span lang="en">Fire plan for the money system</span></h1>
+  <p class="lead"><span lang="de">Was passiert, wenn der Euro zusammenbricht oder gehackt wird: wer in welcher Stunde was tut, bis NECO übernimmt.</span><span lang="en">What happens if the euro collapses or is hacked: who does what, and when, until NECO takes over.</span></p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Auslöser / Trigger">
+      <button type="button" data-trigger="cyber" aria-pressed="true"><span lang="de">Cyberangriff</span><span lang="en">Cyberattack</span></button>
+      <button type="button" data-trigger="default" aria-pressed="false"><span lang="de">Staatliche Zahlungsunfähigkeit</span><span lang="en">Sovereign default</span></button>
+    </div>
+    <button type="button" id="play"></button>
+  </div>
+  <div id="scale" role="group" aria-label="Zeitpunkt / Point in time"></div>
+  <div id="now" aria-live="polite"></div>
+</section>
+
+<section id="tafel" class="band">
+  <h2><span lang="de">Wer macht was</span><span lang="en">Who does what</span></h2>
+  <p class="intro"><span lang="de">Die Rollen stammen aus dem Fahrplan, sie sind Vorschläge und keine Zusagen. Als bestätigt gilt eine Aufgabe erst mit öffentlichem Beleg und zwei Prüfenden.</span><span lang="en">Roles come from the roadmap; they are proposals, not commitments. A task counts as confirmed only with public evidence and two reviewers.</span></p>
+  <div id="counts"></div>
+  <p id="live" role="status"></p>
+  <form id="filter">
+    <label><span lang="de">Suche</span><span lang="en">Search</span><input id="q" type="search" autocomplete="off"></label>
+    <label><span lang="de">Akteur</span><span lang="en">Actor</span><select id="f-actor"></select></label>
+    <label><span lang="de">Stand</span><span lang="en">Status</span><select id="f-state"></select></label>
+    <button type="reset"><span lang="de">Zurücksetzen</span><span lang="en">Reset</span></button>
+  </form>
+  <div id="board"></div>
+</section>
+
+<section id="neco" class="band">
+  <h2><span lang="de">Vom Euro zu NECO</span><span lang="en">From the euro to NECO</span></h2>
+  <p class="intro"><span lang="de">NECO (New Economic Currency) ist ein Vorschlag: eine Weltreservewährung, gedeckt durch Rohstoffe und nachgewiesene Wirtschaftsleistung. So lösen sich die Zahlungsmittel laut Plan ab.</span><span lang="en">NECO (New Economic Currency) is a proposal: a world reserve currency backed by commodities and verified economic output. This is how means of payment replace each other under the plan.</span></p>
+  <div id="money"></div>
+  <p class="warn"><span lang="de"><strong>NECO gibt es nicht zu kaufen.</strong> Wer dir heute NECO, einen Vorverkauf oder einen Umtausch anbietet, handelt nicht im Namen dieses Projekts. Zahle nichts und gib keine Kontodaten weiter.</span><span lang="en"><strong>NECO is not for sale.</strong> Anyone offering you NECO, a presale or an exchange today does not act for this project. Pay nothing and share no account details.</span></p>
+  <h3><span lang="de">Bevor eine Stufe beginnt</span><span lang="en">Before each stage starts</span></h3>
+  <p class="intro"><span lang="de">Diese Bedingungen sind ein Vorschlag dieser Seite. Das Ausgangsdokument nennt keine.</span><span lang="en">These conditions are proposed by this site. The source document has none.</span></p>
+  <div id="gates"></div>
+</section>
+
+<section id="luecken" class="band">
+  <h2><span lang="de">Was der Plan noch nicht löst</span><span lang="en">What the plan does not solve yet</span></h2>
+  <p class="intro"><span lang="de">Beim Abgleich mit öffentlichen Quellen gefunden. Jeder Punkt kann im Repository diskutiert werden.</span><span lang="en">Found when checking the plan against public sources. Each one can be discussed in the repository.</span></p>
+  <div id="gaps"></div>
+</section>
+
+<section id="akteure" class="band">
+  <h2><span lang="de">Akteure</span><span lang="en">Actors</span></h2>
+  <div class="scroll"><table class="stack"><thead><tr><th><span lang="de">Akteur</span><span lang="en">Actor</span></th><th><span lang="de">Rolle im Plan</span><span lang="en">Role in the plan</span></th><th><span lang="de">Aufgaben</span><span lang="en">Tasks</span></th><th><span lang="de">Teilnahme</span><span lang="en">Participation</span></th></tr></thead><tbody id="actors"></tbody></table></div>
+</section>
+
+<section id="mitmachen" class="band">
+  <div class="two">
+  <div>
+    <h2><span lang="de">Mitmachen</span><span lang="en">Take part</span></h2>
+    <ol>
+      <li><span lang="de"><strong>Aufgabe wählen.</strong> „Aufgabe übernehmen“ öffnet ein vorbereitetes Formular auf GitHub.</span><span lang="en"><strong>Choose a task.</strong> “Take on this task” opens a prefilled form on GitHub.</span></li>
+      <li><span lang="de"><strong>Öffentlich melden.</strong> Der Eintrag erscheint sofort auf der Tafel, als „gemeldet, ungeprüft“.</span><span lang="en"><strong>Report publicly.</strong> The entry appears on the board right away as “reported, unverified”.</span></li>
+      <li><span lang="de"><strong>Belegen und prüfen lassen.</strong> Mit offizieller Quelle und zwei Prüfenden wird daraus eine bestätigte Zusage. Der ganze Verlauf bleibt in Git nachlesbar.</span><span lang="en"><strong>Provide evidence and get reviewed.</strong> With an official source and two reviewers it becomes a confirmed commitment. The full history stays readable in Git.</span></li>
+    </ol>
+    <p><a class="btn" id="repo" href="https://github.com/HPGHuber/NEWEARTH"><span lang="de">Repository öffnen</span><span lang="en">Open the repository</span></a> <button type="button" id="print"><span lang="de">Plan drucken</span><span lang="en">Print the plan</span></button></p>
+    <p id="offline"></p>
+  </div>
+  <div>
+    <h2><span lang="de">Was nicht öffentlich gehört</span><span lang="en">What must not be public</span></h2>
+    <ul>
+      <li><span lang="de">Sicherheitslücken, Zugangsdaten, Netzpläne, Standorte von Backups oder Reserven. Melde Lücken vertraulich dem Betreiber oder dem nationalen CERT.</span><span lang="en">Vulnerabilities, credentials, network diagrams, locations of backups or reserves. Report vulnerabilities confidentially to the operator or the national CERT.</span></li>
+      <li><span lang="de">Unbestätigte Meldungen über Kontostände, Bankschließungen oder Kurse. Sie können selbst einen Bank Run auslösen.</span><span lang="en">Unconfirmed claims about balances, bank closures or rates. They can trigger a bank run by themselves.</span></li>
+      <li><span lang="de">Ein echter Krisenfall wird hier nur mit Link zur amtlichen Meldung angezeigt.</span><span lang="en">A real emergency is shown here only with a link to the official announcement.</span></li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<section id="vorsorge" class="band field dark">
+  <h2><span lang="de">Was du selbst vorbereiten kannst</span><span lang="en">What you can prepare yourself</span></h2>
+  <div class="prep">
+    <div><b><span lang="de">10 Tage</span><span lang="en">10 days</span></b><span lang="de">Wasser, Essen und Medikamente. Das empfiehlt der deutsche Bevölkerungsschutz, schon drei Tage helfen.</span><span lang="en">Water, food and medicine. Germany’s civil protection office recommends this; even three days help.</span></div>
+    <div><b><span lang="de">Bargeld</span><span lang="en">Cash</span></b><span lang="de">Eine kleine Reserve in kleinen Scheinen, falls Karten und Automaten ausfallen.</span><span lang="en">A small reserve in small notes in case cards and ATMs fail.</span></div>
+    <div><b><span lang="de">Papier</span><span lang="en">Paper</span></b><span lang="de">Aktuelle Kontoauszüge, Verträge und Ausweise ausgedruckt. Sie helfen, Guthaben nachzuweisen.</span><span lang="en">Recent statements, contracts and IDs printed out. They help prove your balances.</span></div>
+    <div><b>112</b><span lang="de">Notruf in der EU. Für gesperrte Karten in Deutschland: 116 116.</span><span lang="en">Emergency number in the EU. To block cards in Germany: 116 116.</span></div>
+  </div>
+</section>
+</main>
+<footer class="band"><p><span lang="de">Grundlage: „Krisen- und Übergangsfahrplan: Euro-Notfallprotokoll &amp; NECO“ (Konzept / Simulation). Code und Inhalte sind offen unter MIT-Lizenz. Keine Rechts- oder Anlageberatung.</span><span lang="en">Based on “Krisen- und Übergangsfahrplan: Euro-Notfallprotokoll &amp; NECO” (concept / simulation). Code and content are open under the MIT licence. Not legal or investment advice.</span></p></footer>
+<noscript><p class="band">Der Plan liegt als lesbare Daten im Repository / The plan is available as readable data in the repository: https://github.com/HPGHuber/NEWEARTH/tree/HEAD/data</p></noscript>
+<script src="assets/app.js"></script>
+</body>
+</html>

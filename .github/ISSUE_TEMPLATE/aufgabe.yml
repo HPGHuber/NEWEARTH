@@ -1,0 +1,33 @@
+name: Aufgabe übernehmen / Take on a task
+description: Öffentlich melden, wer an welcher Aufgabe arbeitet. / Report publicly who is working on which task.
+title: "[F-01] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Der Titel muss mit der Aufgabennummer beginnen, z. B. `[F-01]`. Die Meldung erscheint sofort öffentlich als „ungeprüft“.
+        The title must start with the task number, e.g. `[F-01]`. The report appears publicly at once as “unverified”.
+
+        **Keine Sicherheitslücken, Zugangsdaten oder Standorte veröffentlichen. / Never post vulnerabilities, credentials or locations.**
+  - type: input
+    id: wer
+    attributes:
+      label: Wer / Who
+      description: Person, Gruppe oder Institution. Für eine Institution nur mit Befugnis. / Person, group or institution. Only speak for an institution if authorised.
+    validations: {required: true}
+  - type: dropdown
+    id: stand
+    attributes:
+      label: Stand / Status
+      options: ["in Vorbereitung / preparing", "in Arbeit / in progress", "einsatzbereit / ready"]
+    validations: {required: true}
+  - type: textarea
+    id: was
+    attributes:
+      label: Was genau / What exactly
+    validations: {required: true}
+  - type: input
+    id: beleg
+    attributes:
+      label: Öffentlicher Beleg / Public evidence
+      description: Link (https). Nötig für den Stand „bestätigt“. / Link (https). Required to become “confirmed”.

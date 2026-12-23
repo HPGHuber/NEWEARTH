@@ -1,0 +1,13 @@
+name: Offener Punkt / Open issue
+description: Lücke im Plan melden oder eine Lösung vorschlagen. / Report a gap in the plan or suggest a solution.
+title: "[L] "
+body:
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Lücke oder Vorschlag / Gap or suggestion
+    validations: {required: true}
+  - type: input
+    id: quelle
+    attributes:
+      label: Quelle / Source
