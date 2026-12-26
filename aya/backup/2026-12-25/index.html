@@ -1,0 +1,1662 @@
+<!doctype html><html lang="de"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* invest & partner page */
+.paths{display:grid;gap:40px 36px}
+@media (min-width:900px){.paths{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.path{display:grid;gap:14px;align-content:start;padding-top:26px;border-top:2px solid var(--rule)}
+.path h3{font-size:clamp(26px,2.4vw,34px);line-height:1.1}
+.path .ret{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--petrol);padding:6px 10px;border:1px solid var(--rule);border-radius:999px;justify-self:start}
+.path > p{font-size:17px;line-height:1.6;color:var(--leise);margin:0}
+.path .list{font-size:15px;line-height:1.55;color:var(--ink)}
+.flow{display:grid;gap:18px;margin-top:8px}
+@media (min-width:960px){.flow{grid-template-columns:1fr 40px 1.25fr 40px 1fr;align-items:stretch;gap:0}}
+.flow .stage{display:grid;gap:12px;align-content:start}
+.flow .stage > .mono{margin-bottom:4px}
+.flow .box{border:1px solid rgba(169,211,216,.35);background:rgba(255,255,255,.04);padding:18px 20px;display:grid;gap:6px}
+.flow .box b{font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:var(--caps);color:#fff;font-size:clamp(17px,1.5vw,20px)}
+.flow .box p{margin:0;font-size:15px;line-height:1.55;color:rgba(233,241,243,.82)}
+.flow .box.core{border-color:rgba(185,180,242,.7);background:rgba(185,180,242,.08)}
+.flow .share{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9EEAD0;text-align:center;padding:4px 0}
+.flow .arr{display:flex;align-items:center;justify-content:center;color:#A9D3D8;font-size:24px}
+.flow .arr::before{content:"↓"}
+@media (min-width:960px){.flow .arr::before{content:"→"}}
+.inv-note{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--leise);margin-top:28px;max-width:80ch}
+.story-note{font-size:14px;color:var(--leise);margin-top:18px}
+
+/* Manifest (2026-12-08) */
+.mf-grid{display:grid;gap:28px 64px}
+@media (min-width:900px){.mf-grid{grid-template-columns:.85fr 1.15fr;align-items:start}}
+.mf-copy p{font-size:18px;line-height:1.65;color:var(--leise);max-width:62ch;margin:0 0 18px}
+.mf-copy p.big{font-size:clamp(20px,1.7vw,24px);line-height:1.5;color:var(--ink)}
+.lv-feature{display:grid;gap:28px 48px;padding-top:26px;border-top:2px solid var(--rule);margin-bottom:56px}
+@media (min-width:900px){.lv-feature{grid-template-columns:1fr 1fr;align-items:center}}
+.lv-feature img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.lv-feature h3{font-size:clamp(26px,2.4vw,34px);line-height:1.1}
+.lv-feature p{font-size:17px;line-height:1.65;color:var(--leise);margin:0}
+.lv-feature .lv-in{display:grid;gap:14px;align-content:start}
+.levers{display:grid;gap:40px 36px}
+@media (min-width:760px){.levers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.levers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lever{display:grid;gap:12px;align-content:start;padding-top:22px;border-top:2px solid var(--rule)}
+.lever .no,.lv-feature .no{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;color:var(--leise)}
+.lever h3{font-size:clamp(19px,1.7vw,23px);line-height:1.2}
+.lever p{font-size:16px;line-height:1.6;color:var(--leise);margin:0}
+.lever .tools,.lv-feature .tools{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--petrol);line-height:1.7}
+.tools a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+.pillars{display:grid;gap:24px;margin-top:8px}
+@media (min-width:900px){.pillars{grid-template-columns:1fr auto 1fr;align-items:stretch}}
+.pillar{display:grid;gap:12px;align-content:start;padding:30px;border:1px solid rgba(255,255,255,.28)}
+.pillar .tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.pillar h3{font-size:clamp(24px,2.2vw,30px)}
+.pillar p{margin:0;color:var(--on-navy);line-height:1.6}
+.pl-link{align-self:center;justify-self:center;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;color:#A9D3D8;text-align:center}
+.pl-note{max-width:62ch;margin:36px 0 0;color:rgba(233,241,243,.88);font-size:18px;line-height:1.6}
+.mf-close h2{max-width:18ch}
+.mf-close p{font-size:clamp(19px,1.6vw,22px);line-height:1.55;color:var(--leise);max-width:58ch;margin:0}
+</style></head><body>
+<title>AYA · Connecting. Together.</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://use.typekit.net/txo5gfi.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout after Michael's draft: off-white page, petrol accent, header with logo + "Business Engineering", framed bubble hero, card rows with top rules, petrol footer band. Single light theme by choice. */
+:root{
+  --bg:#F7F8F6; --ink:#172D32; --petrol:#006C84; --tief:#073A4B; --rule:#85B7BD; --line:#DDE2E0; --leise:#4E6266;
+  --f-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --f-sans:"Fira Sans","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--bg)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--petrol);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;letter-spacing:-.02em;margin:0;text-wrap:balance;color:var(--petrol)}
+p{margin:0;max-width:62ch}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (min-width:900px){.wrap{padding-left:max(70px,env(safe-area-inset-left,0px));padding-right:max(70px,env(safe-area-inset-right,0px))}}
+.logo{display:block;fill:currentColor;height:auto}
+.mono{font-family:var(--f-mono);font-weight:400;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--petrol)}
+.tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--petrol)}
+.more{display:inline-flex;align-items:center;gap:22px;text-decoration:none;font-weight:700;font-size:16px;color:var(--petrol);padding-bottom:8px;border-bottom:1px solid var(--petrol);transition:gap .4s var(--ease)}
+.more::after{content:"↗";font-weight:400}
+.more:hover{gap:30px}
+.h-xl{font-size:clamp(44px,5.6vw,76px);line-height:1.02;letter-spacing:-.03em}
+.h-l{font-size:clamp(36px,4vw,52px);line-height:1.08}.h-l.h-fit{font-size:clamp(28px,3.2vw,46px)}.h-fit .fit-line{white-space:nowrap;display:inline-block}
+
+/* header */
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(247,248,246,.9);backdrop-filter:saturate(1.3) blur(12px);-webkit-backdrop-filter:saturate(1.3) blur(12px)}
+.site-head .bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:24px;text-decoration:none;color:var(--petrol)}
+.brand .logo{width:clamp(96px,10.5vw,140px);fill:url(#ayaGradLight)}
+.brand span{font-family:var(--f-display);font-size:clamp(18px,1.9vw,25px);color:var(--ink);display:none}
+@media (min-width:640px){.brand span{display:inline}}
+.nav{display:flex;gap:clamp(18px,2.4vw,32px);align-items:center;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.nav a{text-decoration:none;transition:color .2s}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--petrol)}
+.nav .opt{display:none}
+@media (min-width:980px){.nav .opt{display:inline}}
+
+/* burger menu (mobile) */
+.burger{display:none;position:relative;width:44px;height:44px;margin-right:-10px;border:0;background:none;cursor:pointer;color:var(--ink)}
+.burger span{position:absolute;left:11px;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav{display:flex;flex-direction:column;padding:8px 0 20px;border-bottom:1px solid var(--line)}
+.mnav[hidden]{display:none}
+.mnav a{padding:14px 0;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-top:1px solid var(--line)}
+.mnav a:first-child{border-top:0}
+.mnav a:hover,.mnav a[aria-current="page"]{color:var(--petrol)}
+@media (max-width:979px){.burger{display:block}.nav a[href="#kontakt"]{display:none}}
+@media (min-width:980px){.mnav{display:none!important}}
+
+.view[hidden]{display:none!important}
+
+/* hero */
+.metaline{padding-block:26px 16px}
+.hero{position:relative;height:clamp(420px,min(56vw,86vh),860px);overflow:hidden}
+.hero img,.hero video{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;transform:scale(var(--zoom,1));transform-origin:50% 40%;will-change:transform}
+.hero .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,2vw,30px);padding:0 16px;text-align:center}
+.hero .c .logo{width:min(420px,46%);color:#fff;fill:#fff}.hero .c .logo-bubble{overflow:visible;width:clamp(290px,46vw,660px)}.hero .c .logo-bubble+h1{font-size:clamp(17px,2vw,28px);letter-spacing:.08em}.hero .c .logo-bubble .bubble{transform-box:view-box}@keyframes goldGlow{0%,100%{filter:drop-shadow(0 0 12px rgba(255,215,140,.3)) drop-shadow(0 0 36px rgba(255,200,120,.15))}50%{filter:drop-shadow(0 0 18px rgba(255,220,150,.45)) drop-shadow(0 0 50px rgba(255,205,130,.22))}}@media (prefers-reduced-motion:reduce){.hero .c .logo-gold{animation:none}}
+.hero .c h1{color:var(--tief);font-size:clamp(36px,5.2vw,68px);line-height:1;letter-spacing:-.03em}
+.hero .c > *{transform:translateY(var(--ly,0px))}
+
+/* intro */
+.intro{padding-block:clamp(56px,7vw,92px)}
+.intro .grid{display:grid;gap:36px}
+@media (min-width:900px){.intro .grid{grid-template-columns:1fr minmax(0,440px);gap:64px;align-items:start}}
+.intro .copy{display:grid;gap:30px;justify-items:start;font-size:clamp(18px,1.5vw,20px);line-height:1.7}
+
+/* cards */
+.sec{border-top:1px solid var(--line);padding-block:clamp(48px,6vw,72px)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.cards{display:grid;gap:40px 28px}
+@media (min-width:860px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:860px){.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:grid;grid-template-rows:auto auto 1fr auto;gap:12px;padding-top:26px;border-top:2px solid var(--rule);align-content:start}
+.card h3{font-size:clamp(28px,2.6vw,36px);line-height:1.1}
+.card p{font-size:17px;line-height:1.6}
+.card .more{justify-self:start;margin-top:22px;font-size:15px}
+
+/* split */
+.split{display:grid;border-top:1px solid var(--line)}
+@media (min-width:900px){.split{grid-template-columns:1fr 1fr;min-height:420px}}
+.split .txt{display:grid;gap:22px;align-content:center;justify-items:start;padding-block:56px;padding-right:32px}
+.split .txt p{font-size:clamp(18px,1.5vw,20px);line-height:1.65;max-width:30ch}
+.split .img{position:relative;min-height:320px;overflow:hidden}
+.split .img img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;transform:translateY(var(--py,0px))}
+.split-wrap{max-width:1320px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px))}
+@media (min-width:900px){.split-wrap{padding-left:max(70px,env(safe-area-inset-left,0px))}}
+@media (max-width:899px){.split-wrap{padding-right:max(20px,env(safe-area-inset-right,0px))}}
+
+/* subpages */
+.p-head{padding-block:clamp(40px,6vw,72px) 40px}
+.crumb{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.crumb a{text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.p-grid{display:grid;gap:32px}
+@media (min-width:900px){.p-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:end}}
+.p-grid h1{font-size:clamp(52px,7.6vw,104px);line-height:.98;letter-spacing:-.035em;margin-top:14px}
+.lead{font-size:clamp(19px,1.6vw,22px);line-height:1.6}
+.p-image{position:relative;height:clamp(260px,42vw,560px);overflow:hidden}
+.p-image img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;transform:translateY(var(--py,0px))}
+.p-image figcaption{position:absolute;left:12px;bottom:10px;background:rgba(247,248,246,.88);padding:3px 9px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+@media (min-width:860px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fact{padding:22px 0 26px;border-top:2px solid var(--rule);display:grid;gap:6px;align-content:start}
+.fact .v{font-family:var(--f-display);font-size:clamp(36px,4vw,56px);line-height:1;letter-spacing:-.03em;color:var(--petrol);font-variant-numeric:tabular-nums}
+.fact .k{font-size:15px;color:var(--leise)}
+.note{font-size:14px;color:var(--leise);margin-top:18px}
+.rows{display:grid;border-top:1px solid var(--ink)}
+.rows > div{display:grid;gap:4px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+@media (min-width:760px){.rows > div{grid-template-columns:260px 1fr}}
+.rows b{font-weight:700}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.list li{padding-left:22px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:.8em;width:12px;height:1px;background:var(--petrol)}
+.portrait{margin:0;display:grid;gap:10px}
+.portrait .frame{width:260px;max-width:100%;aspect-ratio:1/1;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait figcaption{font-size:14px;color:var(--leise)}
+.quote{margin:0;padding-left:28px;border-left:2px solid var(--rule)}
+.quote blockquote{margin:0;font-family:var(--f-display);font-size:clamp(32px,4vw,54px);line-height:1.12;letter-spacing:-.02em;color:var(--petrol)}
+.quote .w{transition:opacity .35s linear}
+.quote figcaption{margin-top:16px;font-size:15px;color:var(--leise)}
+.two{display:grid;gap:44px}
+@media (min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}}
+
+/* footer */
+.foot{background:var(--petrol);color:#fff}
+.foot .bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:34px;flex-wrap:wrap}
+.foot .logo{width:88px;fill:#fff}
+.foot .more{color:#fff;border-color:#fff}
+.foot .small{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.28);padding-block:16px 26px;font-size:13px;color:rgba(255,255,255,.82)}
+.foot .small a{text-decoration:none}
+.foot .small a:hover{text-decoration:underline}
+.foot .small nav{display:flex;gap:22px}
+
+
+/* dark sections (deep navy) and gradient accents */
+:root{--navy:#00252F;--navy-b:#08394A;--g1:#9EEAD0;--g2:#B9B4F2;--on-navy:#E8EEF6;--on-navy-leise:#9DB8BC;--dot-dark:rgba(185,180,242,.45);
+  --grad-dark:linear-gradient(100deg,#9EEAD0 0%,#8FD9E6 30%,#B9B4F2 62%,#F0B9D6 100%);
+  --grad-light:linear-gradient(100deg,#006C84 0%,#2C7FA8 40%,#6A5FB0 75%,#8A5A9E 100%);
+  --kontakt:#0A5A72;--petrol-nacht:#00252F;--petrol-nacht-b:#0B3D4A}
+.grad{background:var(--grad-light);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .grad,.foot .grad{background-image:var(--grad-dark)}
+.dots{border-bottom:3px dotted var(--rule)}
+.dark{position:relative;overflow:hidden;isolation:isolate;background:var(--navy);color:var(--on-navy);padding-block:clamp(80px,10vw,140px);border-bottom:3px dotted var(--rule)}
+.dark .bgfill{position:absolute;inset:0;z-index:-3;background:radial-gradient(120% 90% at 85% 0%,var(--navy-b) 0%,var(--navy) 62%)}
+.dark .flare{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.85;--fx:88%;--fy:4%}
+.dark .flare::before{content:"";position:absolute;width:min(1100px,110vw);aspect-ratio:1;left:var(--fx);top:var(--fy);transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(200,235,255,.55) 6%,rgba(200,235,255,.22) 20%,rgba(200,235,255,.07) 42%,transparent 66%)}
+.dark .flare::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at calc(var(--fx) - 22%) calc(var(--fy) + 22%),rgba(158,234,208,.16) 0 2.2%,transparent 2.6%),radial-gradient(circle at calc(var(--fx) - 34%) calc(var(--fy) + 36%),rgba(185,180,242,.18) 0 .9%,transparent 1.2%),radial-gradient(circle at calc(var(--fx) - 46%) calc(var(--fy) + 50%),rgba(240,185,214,.10) 0 4.5%,transparent 5%),radial-gradient(circle at calc(var(--fx) - 40%) calc(var(--fy) + 43%),rgba(255,236,190,.35) 0 .25%,transparent .4%)}
+.dark .grainl{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.12;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dark h2,.dark h3{color:#fff}
+.dark .mono,.dark .tag{color:#A9D3D8}
+.dark .more{color:#fff;border-color:#fff}
+.lead-d{font-size:clamp(18px,1.5vw,20px);line-height:1.7;color:var(--on-navy)}
+.small-copy{font-size:17px!important;color:var(--leise)}
+.links{display:flex;gap:28px;flex-wrap:wrap}
+.intro{padding-block:clamp(64px,8vw,104px)}
+.impuls{padding-block:clamp(64px,8vw,104px)}
+.impuls-grid{display:grid;gap:44px}
+@media (min-width:900px){.impuls-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px}}
+.impuls .copy{display:grid;gap:22px;justify-items:start;font-size:18px;line-height:1.7}
+.stackname{display:flex;gap:26px}
+.vrule{width:1px;background:var(--petrol);flex-shrink:0}
+.stackname .words{display:flex;flex-direction:column;align-items:flex-end;font-size:clamp(42px,4.6vw,68px);line-height:1;letter-spacing:-.03em}
+.stackname .words span{white-space:nowrap}
+.wand-light{position:relative;isolation:isolate;min-height:100vh;display:flex;align-items:center;overflow:hidden;color:var(--ink)}
+.wand-light .wl-bg{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:70% 50%;z-index:-2;transform:translateY(var(--py,0px))}
+.wand-light .wl-veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(247,248,246,.9) 0%,rgba(247,248,246,.7) 38%,rgba(247,248,246,0) 68%)}
+.wl-inner{padding-block:clamp(72px,9vw,128px);width:100%}
+.wand{display:grid;gap:36px;max-width:860px;align-content:start}
+.wand .body{display:grid;gap:18px;max-width:600px;font-size:clamp(18px,1.5vw,20px);line-height:1.7}
+@media (max-width:760px){.wand-light .wl-veil{background:rgba(247,248,246,.8)}}
+.quote-d{margin:0;padding-left:28px;border-left:3px dotted var(--rule)}
+.quote-d blockquote,.quote-d h2{margin:0;font-family:var(--f-display);font-size:clamp(34px,4.4vw,60px);line-height:1.1;letter-spacing:-.02em;color:var(--petrol)}
+.quote-d .w{background:var(--grad-light);background-size:var(--qw,100%) 100%;background-position:var(--qx,0) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.quote-d .w{transition:opacity .35s linear}
+.quote-d figcaption{margin-top:18px;font-size:15px;color:var(--leise)}
+.pic{position:relative;aspect-ratio:4/5;overflow:hidden;max-width:100%}
+.pic img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;transform:translateY(var(--py,0px))}
+.pic .cap{position:absolute;left:12px;bottom:10px;background:rgba(0,37,47,.78);color:var(--g1);padding:3px 9px}
+.band{position:relative;height:clamp(260px,38vw,500px);overflow:hidden}
+.band img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;transform:translateY(var(--py,0px))}
+.band .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px}
+.band .c p{font-family:var(--f-display);font-size:clamp(26px,3.8vw,52px);line-height:1.12;color:var(--tief);text-align:center;max-width:20ch}
+.vorhaben{padding-block:clamp(64px,8vw,104px)}
+.ventures{display:grid;border-top:2px solid var(--rule)}
+.venture{display:grid;gap:8px 32px;padding:28px 0;border-bottom:1px solid var(--line);text-decoration:none}
+@media (min-width:900px){.venture{grid-template-columns:240px minmax(0,1fr) minmax(0,1.2fr) 32px;align-items:baseline}}
+.venture .name{font-size:clamp(28px,3vw,40px);line-height:1.1;width:fit-content;background:var(--grad-light);-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .5s var(--ease)}
+.venture .arrow{color:var(--petrol);font-size:22px;transition:transform .5s var(--ease)}
+.venture:hover .name{transform:translateX(8px)}
+.venture:hover .arrow{transform:translate(4px,-4px)}
+.partners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:3px dotted var(--dot-dark)}
+@media (min-width:900px){.partners{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.partner{padding:26px 0 30px;display:grid;gap:8px;align-content:start}
+.partner .pn{font-family:var(--f-display);font-size:clamp(22px,2.2vw,30px);line-height:1.1;color:#fff}
+.kontakt{position:relative;isolation:isolate;overflow:hidden;min-height:min(100vh,760px);display:flex;align-items:center;background:#EEF4F8}
+.kontakt .k-bg{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:70% 50%;z-index:-2;transform:translateY(var(--py,0px))}
+.kontakt .k-veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(240,246,250,.75) 0%,rgba(240,246,250,.35) 40%,rgba(240,246,250,0) 62%)}
+.k-inner{padding-block:clamp(96px,12vw,160px);width:100%;display:grid;justify-items:start}
+.k-label{font-family:var(--f-sans);font-weight:600;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--kontakt)}
+.k-title{margin:28px 0 48px;font-size:clamp(48px,6.2vw,92px);line-height:1.04;letter-spacing:-.02em;color:var(--kontakt)}
+.k-btn{display:inline-block;border:1.5px solid var(--kontakt);color:var(--kontakt);text-decoration:none;font-size:clamp(17px,1.6vw,22px);padding:18px 42px;transition:background .25s var(--ease),color .25s var(--ease)}
+.k-btn:hover,.k-btn:focus-visible{background:var(--kontakt);color:#fff}
+@media (max-width:760px){.kontakt .k-veil{background:rgba(240,246,250,.6)}}
+.foot{position:relative;overflow:hidden;isolation:isolate;background:var(--petrol-nacht)!important}
+.foot .logo{fill:#fff!important}
+.foot .more{color:#fff!important;border-color:#fff!important}
+.foot .small{border-top:3px dotted var(--dot-dark)!important}
+.sec{border-top:3px dotted var(--rule)!important}
+
+
+.foot{color:var(--on-navy)}
+.foot-visual{position:absolute;inset:0;z-index:-3;overflow:hidden}
+.foot-visual img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;transform:translateY(var(--py,0px))}
+.foot-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(0,37,47,.05) 0%,rgba(0,37,47,.45) 38%,rgba(0,37,47,.88) 70%,var(--petrol-nacht) 100%)}
+.foot-grid{display:grid;gap:40px;padding-block:clamp(140px,16vw,240px) 64px}
+@media (min-width:860px){.foot-grid{grid-template-columns:1.3fr 1fr 1fr;gap:56px}}
+.foot-brand{display:grid;gap:0;width:220px;align-content:start}
+.foot-brand a{display:block}
+.foot-brand .logo{width:100%!important;margin-bottom:4px}
+.foot-brand .fit{display:block;white-space:nowrap;font-family:var(--f-display);line-height:1.15;font-size:20px}
+.fb-name{color:#fff}
+.fb-tag{background:var(--grad-dark);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot-list{list-style:none;margin:0;padding:0;display:grid;align-content:start}
+.foot-list li{border-bottom:1px solid rgba(233,241,243,.16)}
+.foot-list a,.foot-list span{display:flex;align-items:center;gap:14px;padding:13px 0;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--on-navy)}
+.foot-list a::before,.foot-list span::before{content:"→";color:var(--g1);font-weight:400;transition:transform .4s var(--ease)}
+.foot-list a:hover{color:var(--g1)}
+.foot-list a:hover::before{transform:translateX(4px)}
+.foot-list span{color:var(--on-navy-leise)}
+.foot-copy{border-top:3px dotted var(--dot-dark);background:rgba(0,29,37,.6);padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-leise)}
+
+
+/* ---------- subpages v2: stacked intro, full-bleed image, film, columns ---------- */
+.p-intro{display:grid;gap:18px;justify-items:start}
+.p-intro h1{font-size:clamp(52px,7.6vw,104px);line-height:.98;letter-spacing:-.035em}
+.p-intro .lead{max-width:52ch;margin-top:10px;color:var(--ink)}
+@media (max-width:640px){.p-intro .lead{font-size:17px}}
+.p-head{padding-block:clamp(40px,6vw,72px) clamp(48px,6vw,80px)}
+.p-full{position:relative;margin:0;height:clamp(200px,30vw,420px);overflow:hidden}
+.p-full img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;transform:translateY(var(--py,0px))}
+.p-full figcaption{position:absolute;left:max(20px,4vw);bottom:16px;background:rgba(247,248,246,.88);padding:4px 10px}
+.sub .p-full + .wrap > .sec:first-child{border-top:0!important}
+.cols{display:grid;gap:8px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.col{display:grid;gap:10px;align-content:start;padding-top:22px;border-top:2px solid var(--rule)}
+.col b{font-family:var(--f-display);font-weight:400;font-size:clamp(22px,2vw,28px);line-height:1.15;color:var(--ink)}
+.col p{font-size:16px;line-height:1.6;color:var(--leise);max-width:34ch}
+.fact .v{background:var(--grad-light);-webkit-background-clip:text;background-clip:text;color:transparent}
+.film-grid{display:grid;gap:44px;align-items:center}
+.film-sec .wrap{max-width:1480px}
+@media (min-width:960px){.film-grid{grid-template-columns:minmax(0,.56fr) minmax(0,1.44fr);gap:56px}}
+.film-copy{display:grid;gap:22px;justify-items:start}
+.film-copy p{max-width:36ch;color:var(--on-navy)}
+.film{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(185,180,242,.28)}
+.film img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,37,47,0) 40%,rgba(0,37,47,.55))}
+.film .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;z-index:1;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.film .play svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+.film figcaption{position:absolute;left:16px;bottom:14px;z-index:1;color:#fff!important}
+.dark .ventures{border-top-color:var(--dot-dark)}
+.dark .venture{border-bottom-color:rgba(232,238,246,.14)}
+.dark .venture .name{background-image:var(--grad-dark)}
+.dark .venture p{color:var(--on-navy)}
+.dark .venture .arrow{color:#fff}
+.dark .sec-head .more{color:#fff;border-color:#fff}
+.qd{margin:0;font-family:var(--f-display);font-size:clamp(34px,4.4vw,60px);line-height:1.1;letter-spacing:-.02em}
+.k-page{min-height:min(92vh,760px)}
+.k-page .crumb{margin-bottom:34px}
+.k-page .crumb,.k-page .crumb a{color:var(--kontakt)}
+.sub > .wrap:last-of-type .sec:last-child{padding-bottom:clamp(64px,8vw,104px)}
+
+/* ---------- projects page v2: tiles, filter, petrol network ---------- */
+/* filter */
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:clamp(36px,5vw,56px);border-bottom:3px dotted var(--rule)}
+.chip{font:500 13px/1 var(--f-sans);letter-spacing:.06em;text-transform:uppercase;padding:12px 18px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;border-radius:999px;transition:border-color .2s,background .2s,color .2s}
+.chip:hover{border-color:var(--petrol);color:var(--petrol)}
+.chip[aria-pressed="true"]{background:var(--petrol);border-color:var(--petrol);color:#fff}
+
+/* fields + tiles */
+.field{padding-block:clamp(44px,6vw,80px);border-bottom:1px solid var(--line)}
+.field[hidden]{display:none}
+.field-head{display:grid;gap:10px;margin-bottom:clamp(24px,3vw,36px)}
+@media (min-width:900px){.field-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:40px}}
+.field-head h2{font-size:clamp(30px,3.2vw,44px);line-height:1.08}
+.field-head p{color:var(--leise);font-size:17px}
+.tiles{display:grid;gap:clamp(14px,1.6vw,22px)}
+@media (min-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1020px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(420px,38vw,540px);padding:clamp(22px,2.2vw,30px);text-decoration:none;color:#fff;background:var(--tief);border-radius:4px;}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.02);transition:transform 1.2s var(--ease)}
+.tile .shade{position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(0,108,132,.30) 0%,rgba(0,90,114,.10) 30%,rgba(4,48,62,.58) 58%,rgba(3,30,40,.94) 100%),
+  linear-gradient(100deg,rgba(0,108,132,.30),rgba(106,95,176,.18));transition:opacity .5s}
+.tile .status{position:absolute;left:clamp(22px,2.2vw,30px);top:clamp(22px,2.2vw,30px);font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tile .ico{position:absolute;right:clamp(20px,2vw,28px);top:clamp(18px,2vw,26px);width:clamp(64px,6vw,84px);height:auto;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.92;transition:transform .8s var(--ease)}
+.tile .body{display:grid;gap:8px;padding-right:34px}
+.tile .cat{font:500 11px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g1)}
+.tile .name{font-family:var(--f-display);font-size:clamp(30px,2.6vw,38px);line-height:1.05;letter-spacing:-.02em}
+.tile .sub{font-size:clamp(18px,1.4vw,20px);line-height:1.35;font-weight:500}
+.tile .desc{font-size:15px;line-height:1.55;color:rgba(232,238,246,.86);max-width:36ch;margin-top:4px}
+@media (hover:hover) and (min-width:1020px){
+  .tile .desc{max-height:0;opacity:0;overflow:hidden;margin-top:0;transition:max-height .6s var(--ease),opacity .4s,margin .6s var(--ease)}
+  .tile:hover .desc,.tile:focus-visible .desc{max-height:7em;opacity:1;margin-top:4px}
+}
+.tile .arr{position:absolute;right:clamp(22px,2.2vw,30px);bottom:clamp(22px,2.2vw,30px);font-size:22px;transition:transform .4s var(--ease)}
+.tile:hover img{transform:scale(1.08)}
+.tile:hover .ico{transform:translateY(-4px)}
+.tile:hover .arr{transform:translate(4px,-4px)}
+
+.net-head{display:grid;gap:28px;margin-bottom:clamp(40px,5vw,64px)}
+@media (min-width:900px){.net-head{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:end}}
+.net-head h2{color:#fff;font-size:clamp(38px,4.6vw,64px);line-height:1.04}
+.net-head p{font-size:clamp(17px,1.4vw,19px);color:var(--on-navy)}
+.net-head .note{display:block;margin-top:14px;font:400 12px/1.5 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--on-navy-leise)}
+.net{width:100%;height:auto;display:none;margin-bottom:clamp(40px,5vw,64px)}
+@media (min-width:720px){.net{display:block}}
+.net .colh{font:500 13px var(--f-mono);letter-spacing:.14em;fill:var(--on-navy-leise)}
+.net .edge{stroke:url(#netGrad);stroke-width:2;stroke-linecap:round;opacity:.5;transition:opacity .35s,stroke-width .35s}
+.net .node{cursor:pointer;outline:none}
+.net .node circle{fill:var(--navy);stroke:url(#netGrad);stroke-width:2.5;transition:r .3s}
+.net .node .halo{fill:rgba(158,234,208,.08);stroke:none;opacity:0;transition:opacity .3s}
+.net .node text{font:500 21px var(--f-sans);fill:#fff;transition:opacity .35s}
+.net.focus .edge{opacity:.08}
+.net.focus .edge.on{opacity:1;stroke-width:3.5}
+.net.focus .node text{opacity:.35}
+.net.focus .node.on text{opacity:1}
+.net .node.on .halo,.net .node:focus-visible .halo{opacity:1}
+.net .node.on circle{fill:#9EEAD0}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:0 48px;border-top:3px dotted var(--dot-dark)}
+@media (min-width:900px){.links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.links li{display:grid;gap:6px;padding:22px 0 24px;border-bottom:1px solid rgba(233,241,243,.14);transition:opacity .35s}
+.links .pair{font-family:var(--f-display);font-size:21px;line-height:1.2;color:#fff}
+.links .pair i{font-style:normal;color:var(--g1);font-family:var(--f-sans);padding-inline:4px}
+.links .why{font-size:15px;line-height:1.55;color:var(--on-navy)}
+.links.focus li{opacity:.28}
+.links.focus li.on{opacity:1}
+
+.tile.rv{transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.film-live::after{display:none}
+.film-live video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.film-live.is45{aspect-ratio:4/5;width:100%;max-width:560px;justify-self:center;margin-inline:auto}
+
+/* key figures in white over the image band */
+.p-full.has-facts{height:auto;min-height:clamp(380px,36vw,520px);display:flex;align-items:flex-end}
+.pf-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,30,40,.08) 0%,rgba(3,30,40,.28) 38%,rgba(3,30,40,.72) 100%),linear-gradient(100deg,rgba(0,108,132,.22),rgba(106,95,176,.12))}
+.p-full.has-facts figcaption{bottom:auto;top:16px}
+.pf-wrap{position:relative;width:100%;padding-block:clamp(40px,6vw,72px) clamp(28px,3.4vw,44px);color:#fff}
+.pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+@media (min-width:860px){.pf-grid.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.pf-grid.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:860px) and (max-width:1179px){.pf-grid.n5{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1180px){.pf-grid.n5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.pf{display:grid;gap:8px;align-content:start;padding:18px 0 22px;border-top:1.5px solid rgba(255,255,255,.55)}
+.pf .v{font-family:var(--f-display);font-size:clamp(30px,3.6vw,52px);line-height:1;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(3,30,40,.35)}
+.p-full.busy .pf-shade{background:linear-gradient(180deg,rgba(3,30,40,.15) 0%,rgba(3,30,40,.5) 40%,rgba(3,30,40,.9) 100%)}
+.pf .k{font-size:15px;line-height:1.4;color:rgba(255,255,255,.9)}
+.pf-note{margin-top:14px;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+/* reveal: only elements below the first screen start hidden, and only when JS runs */
+.anim .rv.pre{opacity:0;transform:translateY(36px)}
+.anim .rv{transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.anim .card.rv.pre{border-top-color:transparent}
+.anim .card.rv{transition:opacity 1s var(--ease),transform 1s var(--ease),border-color 1.4s var(--ease);transition-delay:var(--d,0s)}
+.load .hero .c > *{animation:rise 1.2s var(--ease) both}
+.load .hero .c h1{animation-delay:.18s}
+.load .hero img,.load .hero video{animation:settle 1.8s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  .anim .rv.pre{opacity:1;transform:none}
+  .anim .rv,.anim .card.rv{transition:none}
+  .load .hero .c > *,.load .hero img,.load .hero video{animation:none}
+}
+
+/* ---------- Typo v2 (Michael 2026-12-01): Univia Pro (Adobe-Kit txo5gfi) als Hauptschrift, alle Überschriften in Versalien, IBM Plex Mono bleibt für kleine Labels. Fira Sans ist nur Fallback, wo das Kit nicht laden darf (Artefakt-Vorschau). ---------- */
+:root{--f-display:"univia-pro","Fira Sans","Helvetica Neue",Arial,sans-serif;--f-sans:"univia-pro","Fira Sans","Helvetica Neue",Arial,sans-serif;--caps:.03em}
+h1,h2,h3,.tile .name,.pf .v,.fact .v,.col b,.partner .pn,.links .pair,.k-title,.net .node text{text-transform:uppercase;letter-spacing:var(--caps);font-weight:400}
+h1,.h-xl,.h-l,.k-title,.net-head h2,.field-head h2{font-weight:500}
+.venture .name{font-weight:700}
+h1,h2,h3{line-height:1.08}
+.h-xl{font-size:clamp(34px,4.4vw,58px);letter-spacing:var(--caps)}
+.h-l{font-size:clamp(28px,3.2vw,42px)}
+.hero .c h1{font-size:clamp(28px,4vw,54px);letter-spacing:.06em}
+.p-intro h1,.p-grid h1{font-size:clamp(36px,5.4vw,74px);letter-spacing:var(--caps);line-height:1.02}
+.k-title{font-size:clamp(34px,4.6vw,66px);line-height:1.08}
+.stackname .words{font-size:clamp(32px,3.6vw,52px);letter-spacing:var(--caps)}
+.tile .name{font-size:clamp(23px,2vw,29px);line-height:1.1}
+.venture .name{font-size:clamp(22px,2.2vw,30px)}
+.field-head h2{font-size:clamp(24px,2.5vw,34px)}
+.net-head h2{font-size:clamp(28px,3.4vw,48px)}
+.card h3{font-size:clamp(21px,1.9vw,26px)}
+.col b{font-size:clamp(17px,1.5vw,20px);line-height:1.25}
+.pf .v,.fact .v{font-size:clamp(24px,2.8vw,40px);line-height:1.05}
+.partner .pn{font-size:clamp(18px,1.7vw,23px)}
+.links .pair{font-size:17px}
+.net .node text{font-size:18px}
+.quote-d blockquote,.quote-d h2,.quote blockquote,.qd{letter-spacing:-.01em}
+.brand span{font-family:var(--f-sans)}
+/* career rows on the founder page */
+.career{display:grid;gap:clamp(28px,3vw,40px)}
+.career .intro-p{font-size:clamp(18px,1.5vw,20px);line-height:1.7;max-width:60ch}
+.career .rows{border-top:2px solid var(--rule)}
+.career .rows > div{padding:22px 0}
+@media (min-width:760px){.career .rows > div{grid-template-columns:300px 1fr}}
+.career .rows b{font-weight:500;color:var(--petrol)}
+.career .rows .when{display:block;font-family:var(--f-mono);font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--leise);margin-bottom:4px}
+.career .rows p{color:var(--leise);max-width:58ch}
+/* founder section in white over the image */
+.hph-over{min-height:clamp(620px,58vw,860px)!important}
+.hph-over .pf-shade{background:linear-gradient(180deg,rgba(3,30,40,.05) 0%,rgba(3,30,40,.35) 40%,rgba(3,30,40,.82) 100%),linear-gradient(100deg,rgba(0,108,132,.25),rgba(106,95,176,.12))}
+.hph-over .sec-head{margin-bottom:28px}
+.hph-over .mono,.hph-over h2{color:#fff}
+.hph-over .grad{background-image:var(--grad-dark)}
+.hph-over .col{border-top-color:rgba(255,255,255,.55)}
+.hph-over .col b{color:#fff}
+.hph-over .col p{color:rgba(255,255,255,.88)}
+.hph-portrait{margin-bottom:clamp(28px,3vw,40px)}
+.hph-portrait .frame{width:240px;border:1px solid rgba(255,255,255,.55)}
+.p-full .hph-portrait img{position:static;inset:auto;top:auto;width:100%;height:100%;object-fit:cover;transform:none;mix-blend-mode:normal}
+.p-full.has-facts .hph-portrait figcaption{position:static;background:none;padding:0;color:rgba(255,255,255,.8)}
+@media (max-width:860px){.hph-over .pf-shade{background:linear-gradient(180deg,rgba(3,30,40,.55) 0%,rgba(3,30,40,.6) 50%,rgba(3,30,40,.85) 100%)}}
+/* shared wall on the Approach page: shorter */
+.wand-light:not(#wand){min-height:min(64vh,580px)}
+.wand-light:not(#wand) .wl-inner{padding-block:clamp(56px,6vw,88px)}
+.woda-h1 img{display:block;width:clamp(280px,48vw,680px);max-width:100%;height:auto;margin:14px 0 10px}
+/* language switch */
+.lang-sw{display:inline-flex;align-items:center;gap:2px;font-family:var(--f-mono);font-size:12px;font-weight:400;letter-spacing:.12em;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang-sw a,.lang-sw span{padding:5px 9px;border-radius:999px;line-height:1;text-decoration:none}
+.lang-sw span{background:var(--petrol);color:#fff}
+.lang-sw a:hover{color:var(--petrol)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="netGrad" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="880" y2="0"><stop offset="0" stop-color="#9EEAD0"/><stop offset=".3" stop-color="#8FD9E6"/><stop offset=".62" stop-color="#B9B4F2"/><stop offset="1" stop-color="#F0B9D6"/></linearGradient><linearGradient id="ayaGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9EEAD0"/><stop offset=".3" stop-color="#8FD9E6"/><stop offset=".62" stop-color="#B9B4F2"/><stop offset="1" stop-color="#F0B9D6"/></linearGradient><linearGradient id="ayaGradLight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#006C84"/><stop offset=".4" stop-color="#2C7FA8"/><stop offset=".75" stop-color="#6A5FB0"/><stop offset="1" stop-color="#8A5A9E"/></linearGradient></defs>
+  <symbol id="aya" viewBox="186 165 764 230">
+    <path d="M192.5 310 C222 266 263 209 304 184 C318 176 334 171 350 171 C405 171 449 234 479.5 304.5 C481 308.5 480.5 310 476 311 C464 314 452 314.5 442 312 C415 306 404 283 393 257 C382 232 371 221 352 222 C324 222 295 247 269 282 C251 306 227 318 202 315.5 C196 315 191 314 192.5 310 Z M450.5 191.5 C447 183 460 178 472 177.5 C492 176.5 507 197.5 524 220 C545 247 567 257 589 254.5 C615 251.5 636 225.5 654 202 C669 182 686 174 702 179.5 C710 182 715 183.5 712.5 189 C697 216 666 261 639 287.5 C621 305 605 314.5 583 314.5 C555 314.5 533 305.5 509 279.5 C484 252.5 463 215 450.5 191.5 Z M669.5 305.5 C692 264 733 177.5 795 177.5 C856 177.5 907 237.5 943 304.5 C945 308 943 309.5 938.5 310.5 C908 317 880 307 861 286 C840 262.5 823 236.5 798 236.5 C772 237 755 256 737 280.5 C720 303.5 698 317 675 313.5 C670 313 667.5 311 669.5 305.5 Z M485.5 380 C497.5 346 527 325 564 323.5 C578 323 590 324 603 326 C606 326.5 606.5 328 605 330 C585 356 557 378 529 385.5 C514 389.5 499 389 487.5 384.5 C485.5 383.5 484.5 382.5 485.5 380 Z"/>
+  </symbol>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#start" aria-label="AYA Connecting. Together., zur Startseite">
+        <svg class="logo" viewBox="0 0 764 230" aria-hidden="true"><use href="#aya"/></svg>
+        <span>Connecting. Together.</span>
+      </a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a class="opt" href="#projekte">Projekte</a>
+        <a class="opt" href="#ansatz">Ansatz</a>
+        <a class="opt" href="#invest">Beteiligen</a>
+        <a href="#kontakt">Kontakt</a>
+        <span class="lang-sw" role="group" aria-label="Sprache"><a href="en.html" hreflang="en" lang="en" data-lang>EN</a><span aria-current="true">DE</span></span>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menü öffnen" data-open="Menü öffnen" data-close="Menü schließen"><span></span><span></span><span></span></button>
+      </nav>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="Mobiles Menü" hidden>
+      <a href="#start">Start</a>
+      <a href="#projekte">Projekte</a>
+      <a href="#ansatz">Ansatz</a>
+      <a href="#invest">Beteiligen</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ START ============ -->
+<main class="view" data-view="start">
+  <section class="hero" id="hero" aria-label="AYA">
+      <video class="hero-media" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true"><source src="media/hero-loop.mp4" type="video/mp4"></video>
+      <div class="c">
+        <svg class="logo logo-bubble" viewBox="0 0 764 230" role="img" aria-label="AYA"><defs><linearGradient id="ayaFill" gradientUnits="userSpaceOnUse" x1="186" y1="0" x2="950" y2="0"><stop offset="0" stop-color="#0B6F82"/><stop offset=".3" stop-color="#2E8FB0"/><stop offset=".5" stop-color="#5DA2D8"/><stop offset=".72" stop-color="#7F7BC9"/><stop offset="1" stop-color="#8A4FA6"/></linearGradient><linearGradient id="ayaSheen" gradientUnits="userSpaceOnUse" x1="186" y1="165" x2="950" y2="395"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".46" stop-color="#E8F6FF" stop-opacity=".28"/><stop offset=".52" stop-color="#FFF6E2" stop-opacity=".4"/><stop offset=".58" stop-color="#F3E6FF" stop-opacity=".26"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="-700 0;700 0;-700 0" dur="14s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></linearGradient><linearGradient id="ayaGold" gradientUnits="userSpaceOnUse" x1="186" y1="165" x2="520" y2="395" spreadMethod="reflect"><stop offset="0" stop-color="#FBEBC2"/><stop offset=".4" stop-color="#D9B36A"/><stop offset=".7" stop-color="#F4DDA2"/><stop offset="1" stop-color="#C9A05A"/><animateTransform attributeName="gradientTransform" type="translate" values="0 0;200 50;-140 -30;0 0" dur="12s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></linearGradient><radialGradient id="bubBody" gradientUnits="userSpaceOnUse" cx="382" cy="168" r="405"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".78" stop-color="#ffffff" stop-opacity=".03"/><stop offset=".92" stop-color="#DDEFFF" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity=".32"/></radialGradient><linearGradient id="bubRim" gradientUnits="userSpaceOnUse" x1="-23" y1="-237" x2="787" y2="573"><stop offset="0" stop-color="#FFE7B8"/><stop offset=".2" stop-color="#F7C8E6"/><stop offset=".4" stop-color="#BFD8FF"/><stop offset=".6" stop-color="#B8F2E4"/><stop offset=".8" stop-color="#E7CCFF"/><stop offset="1" stop-color="#FFE3B0"/><animateTransform attributeName="gradientTransform" type="rotate" values="0 382 168;360 382 168" dur="24s" repeatCount="indefinite"/></linearGradient></defs><g class="bubble" aria-hidden="true"><g><animateTransform attributeName="transform" type="scale" additive="sum" values="1;1.012;1" dur="7s" repeatCount="indefinite"/><circle cx="382" cy="168" r="405" fill="url(#bubBody)"/><circle cx="382" cy="168" r="402" fill="none" stroke="url(#bubRim)" stroke-width="7" opacity=".85"/><circle cx="382" cy="168" r="391" fill="none" stroke="url(#bubRim)" stroke-width="2" opacity=".45"/><path d="M50 26 A383 383 0 0 1 301 -196" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".7"/><path d="M605 460 A385 385 0 0 0 730 290" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/></g></g><use href="#aya" fill="url(#ayaFill)" stroke="url(#ayaGold)" stroke-width="4.5" stroke-linejoin="round"/><use href="#aya" fill="url(#ayaSheen)"/></svg>
+        <h1 lang="en">Connecting. Together.</h1>
+      </div>
+  </section>
+  <div class="wrap">
+
+    <section class="intro dots" aria-labelledby="t-intro">
+      <div class="grid">
+        <h2 id="t-intro" class="h-xl rv">Wir gestalten<br>den <span class="grad">Übergang.</span></h2>
+        <div class="copy">
+          <p class="rv" style="--d:.1s">KI verändert die Arbeit, Ressourcen werden knapp, das Finanzsystem stößt an seine Grenzen. AYA stellt den Menschen in den Mittelpunkt. KI soll ihn unterstützen, nicht verdrängen.</p>
+          <p class="rv" style="--d:.16s">Dafür entwickeln wir Tools: fair vergütete Empathiearbeit, Geld, das dem Gemeinwohl dient, ein Grundeinkommen, digitale Selbstbestimmung, regionale Stärke, langlebige Technik und Natur als gemeinsames Vermögen. Das Ganze ruht auf zwei Säulen, Gemeinwohl und Business.</p>
+          <div class="links rv" style="--d:.22s"><a class="more" href="#ansatz">Zum Manifest</a><a class="more" href="#invest">Beteiligen</a><a class="more" href="#kontakt">Gespräch vereinbaren</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="dark film-sec" id="vision-film">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="film-grid">
+        <div class="film-copy">
+          <span class="mono rv">Manifest-Film</span>
+          <h2 class="h-l rv" style="--d:.06s">Unser Manifest<br><span class="grad">in 82 Sekunden.</span></h2>
+          <p class="rv" style="--d:.12s">Warum es AYA gibt und wo wir ansetzen: der Mensch im Mittelpunkt, sieben Hebel, zwei Säulen.</p>
+        </div>
+        <figure class="film film-live rv" style="--d:.1s"><video data-v45="media/manifest-film-de-45.mp4" data-p45="media/manifest-film-de-45-poster.jpg" controls preload="metadata" playsinline poster="media/manifest-film-de-poster.jpg" aria-label="Manifest-Film von AYA"><source src="media/manifest-film-de.mp4" type="video/mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+
+    <section class="impuls dots" aria-labelledby="t-impuls">
+      <div class="impuls-grid">
+        <div style="display:grid;gap:34px;align-content:start">
+          <span class="mono rv">Der Impuls</span>
+          <div class="stackname rv"><div class="vrule"></div><h2 id="t-impuls" class="words"><span>Hans-Peter</span><span>Huber</span></h2><div class="vrule"></div></div>
+          <figure class="portrait rv" style="--d:.15s"><div class="frame"><img src="img/hp-huber-portrait.jpg" alt="Porträt von Hans-Peter Huber vor einer schillernden Lichtmembran"></div><figcaption>Hans-Peter Huber, Impulsgeber</figcaption></figure>
+        </div>
+        <div class="copy">
+          <p class="tag rv">Impulsgeber · Visionen, Vorhaben, Begegnungen</p>
+          <p class="rv" style="--d:.08s">Hans-Peter Huber ist der Impulsgeber von AYA. Der Ingenieur und Unternehmer mit Wurzeln in Maschinenbau, IT und Wirtschaft entwickelt Visionen, setzt Vorhaben in Gang und bringt Menschen zusammen, deren Erfahrung, Können und Möglichkeiten sich ergänzen.</p>
+          <p class="rv" style="--d:.12s">Als digitaler Bürgermeister von Münsing am Starnberger See will er AYA zuerst in seiner eigenen Region starten und es dann für alle Menschen verfügbar machen.</p>
+          <p class="rv" style="--d:.16s">AYA gibt diesen Begegnungen einen Rahmen. Aus einer gemeinsamen Frage wird ein erstes Projekt. Und wenn andere den Impuls aufgreifen und an ihren eigenen Orten weitertragen, entsteht eine Bewegung.</p>
+          <a class="more rv" style="--d:.22s" href="#hans-peter-huber">Hans-Peter Huber kennenlernen</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="dark film-sec" id="fuenfseenland-film">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="film-grid">
+        <div class="film-copy">
+          <span class="mono rv">Fünfseenland-Film</span>
+          <h2 class="h-l rv" style="--d:.06s">Ein Tag im Fünfseenland<br><span class="grad">in 100 Sekunden.</span></h2>
+          <p class="rv" style="--d:.12s">Anna, Ben und Lena zeigen, was die Tools von AYA im Alltag bedeuten könnten: Grundeinkommen, fair bezahlte Empathiearbeit, ein regionaler Marktplatz und Daten, die bei den Menschen bleiben.</p>
+        </div>
+        <figure class="film film-live rv" style="--d:.1s"><video data-v45="media/fuenfseenland-film-de-45.mp4" data-p45="media/fuenfseenland-film-de-45-poster.jpg" controls preload="metadata" playsinline poster="media/fuenfseenland-film-de-poster.jpg" aria-label="Ein Tag im Fünfseenland, AYA-Film"><source src="media/fuenfseenland-film-de.mp4" type="video/mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="vorhaben dots" id="vorhaben" aria-labelledby="t-vorhaben">
+      <div class="sec-head">
+        <div style="display:grid;gap:16px"><span class="mono rv">Vorhaben</span><h2 id="t-vorhaben" class="h-l rv">Neun Vorhaben, ein Rahmen.</h2></div>
+        <a class="more rv" href="#projekte">Alle Projekte</a>
+      </div>
+      <div class="ventures">
+        <a class="venture rv" href="#aya-banking"><span class="tag">Banking · Konzept</span><h3 class="name">AYA.BANKING</h3><p>Eine Banking-Ebene über Partnerbanken, mit digitaler Identität und NECO-Grundeinkommen.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.08s" href="#futuremultiverse"><span class="tag">Digitale Räume · Plattformidee</span><h3 class="name">FutureMultiverse</h3><p>Reale Orte digital erleben.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.16s" href="#aya-world"><span class="tag">Digitale Identität · Integrationsvorschlag</span><h3 class="name">AYA.WORLD</h3><p>Digitale Identität selbst verwalten.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.24s" href="#woda-once"><span class="tag">Digitale Infrastruktur · Open Source</span><h3 class="name">WODA:ONCE</h3><p>Das Web wird objektorientiert.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.32s" href="#aya-ocean"><span class="tag">Meeresschutz · Pilotvorschlag</span><h3 class="name">AYA OCEAN</h3><p>Meeresschutz, nachvollziehbar finanziert.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.40s" href="#neco"><span class="tag">Gemeingüter · Langfristige Vision</span><h3 class="name">NECO</h3><p>Erträge aus regenerativen Projekten teilen.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.48s" href="#technovator"><span class="tag">Energie · Technologie</span><h3 class="name">TechNovator ULTRA</h3><p>Was wäre, wenn Geräte ganz ohne Stecker Energie bekämen?</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.56s" href="#tadus-cortex"><span class="tag">Agrar · Kooperationsvorschlag</span><h3 class="name">TADUS CORTEX</h3><p>Ein herausnehmbares, reparierbares Bedienterminal für einen elektrischen Traktor.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.64s" href="#green-blueprint"><span class="tag">Energie · Kreislauf</span><h3 class="name">THE GREEN BLUEPRINT</h3><p>Plantanol und BioWorld: Kraftstoff aus Pflanzenöl, der in bestehenden Dieselmotoren fährt, eingebettet in eine regionale Kreislaufwirtschaft.</p><span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </div>
+
+  <section class="dark" id="partner" aria-labelledby="t-partner">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div style="display:grid;gap:16px;margin-bottom:40px"><span class="mono rv">Partner</span><h2 id="t-partner" class="h-l rv">Menschen aus <span class="grad">unterschiedlichen Welten.</span></h2></div>
+      <div class="partners">
+        <div class="partner rv"><span class="pn">GreenPlanet-EnviroTec</span><span class="tag">Plantanol-Anlage Perg · The Green Blueprint</span></div>
+        <div class="partner rv" style="--d:.08s"><span class="pn">Shift.eco</span><span class="tag">Circular Hardware · TADUS CORTEX</span></div>
+        <div class="partner rv" style="--d:.16s"><span class="pn">FutureMultiverse</span><span class="tag">Digitale Räume · FutureMultiverse</span></div>
+        <div class="partner rv" style="--d:.24s"><span class="pn">World.org</span><span class="tag">Integration angedacht · NECO</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kontakt" id="frage" aria-labelledby="t-frage" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="Zarte Perlmuttblasen im Tageslicht, die sich an einer gemeinsamen Wand berühren">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Kontakt</span>
+      <h2 id="t-frage" class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ PROJEKTE ============ -->
+<main class="view sub" data-view="projekte" hidden>
+  <div class="wrap">
+    <section class="p-head">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><span>Projekte</span></div>
+      <div class="p-intro">
+        <h1 class="rv" style="--d:.06s">Neun Vorhaben,<br>ein <span class="grad">Rahmen.</span></h1>
+        <p class="lead rv" style="--d:.12s">Unter dem Dach von AYA entstehen Vorhaben aus Energie, Hardware, digitaler Identität und Gemeingütern. Jedes steht für sich, mit eigenen Partnern und eigenem Reifegrad. Gemeinsam ist ihnen eine Überzeugung: Technik soll verbinden, nicht abhängig machen.</p>
+      </div>
+    </section>
+    <div class="chips rv" role="group" aria-label="Themenfeld filtern">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Alle neun</button>
+      <button class="chip" type="button" data-f="digital" aria-pressed="false">Digitale Räume und Identität</button>
+      <button class="chip" type="button" data-f="wirkung" aria-pressed="false">Gemeingüter und Wirkung</button>
+      <button class="chip" type="button" data-f="energie" aria-pressed="false">Energie und Hardware</button>
+    </div>
+<section class="field" data-group="digital" aria-labelledby="f-digital">
+  <div class="field-head"><h2 id="f-digital">Digitale Räume und Identität</h2><p>Wer man ist, was man nachweist und wo man sich begegnet.</p></div>
+  <div class="tiles"><a class="tile rv" href="#aya-world" data-group="digital" style="--d:0.00s">
+  <img src="img/p-aya-world.jpg" style="object-position:68% 50%" alt="" loading="lazy">
+  <span class="shade" aria-hidden="true"></span>
+  <span class="status">Integrationsvorschlag</span>
+  <svg class="ico" viewBox="0 0 120 90" aria-hidden="true"><rect x="16" y="16" width="72" height="50" rx="5"/><circle cx="36" cy="38" r="8"/><path d="M52 32h26M52 42h18"/><circle cx="92" cy="62" r="14"/><path d="M86 62l5 5 9-10"/></svg>
+  <span class="body">
+    <span class="cat">Digitale Identität</span>
+    <span class="name">AYA.WORLD</span>
+    <span class="sub">Digitale Identität selbst verwalten.</span>
+    <span class="desc">Menschen verwalten Nachweise zu ihrer Person und zeigen bei Bedarf gezielt nur das Nötige.</span>
+  </span>
+  <span class="arr" aria-hidden="true">↗</span>
+</a><a class="tile rv" href="#woda-once" data-group="digital" style="--d:0.08s">
+  <img src="img/p-woda-once.jpg" style="object-position:56% 50%" alt="" loading="lazy">
+  <span class="shade" aria-hidden="true"></span>
+  <span class="status">Infrastrukturkonzept</span>
+  <svg class="ico" viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="26" width="28" height="28" rx="3"/><path d="M13 46l6-7 5 4 7-9"/><rect x="46" y="26" width="28" height="28" rx="3"/><path d="M52 34h16M52 40h16M52 46h10"/><rect x="84" y="26" width="28" height="28" rx="3"/><path d="M91 40l5 5 9-10"/><path d="M36 40h10M74 40h10"/></svg>
+  <span class="body">
+    <span class="cat">Digitale Infrastruktur</span>
+    <span class="name">WODA:ONCE</span>
+    <span class="sub">Das Web wird objektorientiert.</span>
+    <span class="desc">Die technische Grundlage, die Identitäten, Projektdaten und prüfbare Nachweise verknüpft.</span>
+  </span>
+  <span class="arr" aria-hidden="true">↗</span>
+</a><a class="tile rv" href="#futuremultiverse" data-group="digital" style="--d:0.16s">
+  <img src="img/p-futuremultiverse.jpg" style="object-position:66% 50%" alt="" loading="lazy">
+  <span class="shade" aria-hidden="true"></span>
+  <span class="status">Plattformidee</span>
+  <svg class="ico" viewBox="0 0 120 90" aria-hidden="true"><path d="M30 20l40-8 30 10v44l-30 10-40-8z"/><path d="M70 12v64M30 20l40 12 30-10M70 32v44"/><path d="M78 38v26M86 36v26M94 34v26"/></svg>
+  <span class="body">
+    <span class="cat">Digitale Räume</span>
+    <span class="name">FutureMultiverse</span>
+    <span class="sub">Reale Orte digital erleben.</span>
+    <span class="desc">Orte, Ausstellungen und Veranstaltungen als begehbare 3D-Umgebungen.</span>
+  </span>
+  <span class="arr" aria-hidden="true">↗</span>
+</a></div>
+</section>
+<section class="field" data-group="wirkung" aria-labelledby="f-wirkung">
+  <div class="field-head"><h2 id="f-wirkung">Gemeingüter und Wirkung</h2><p>Wie aus Wirkung Erträge entstehen, die allen zugutekommen.</p></div>
+  <div class="tiles"><a class="tile rv" href="#aya-banking" data-group="wirkung" style="--d:0.00s">
+  <img src="img/p-aya-neco.jpg" style="object-position:64% 50%" alt="" loading="lazy">
+  <span class="shade" aria-hidden="true"></span>
+  <span class="status">Konzept</span>
+  <svg class="ico" viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="18" width="38" height="46" rx="4"/><circle cx="29" cy="34" r="7"/><path d="M18 56c3-8 19-8 22 0"/><path d="M56 41h18M68 35l6 6-6 6"/><circle cx="96" cy="41" r="14"/><path d="M96 27v28M82 41h28"/></svg>
+  <span class="body">
+    <span class="cat">Banking und Grundeinkommen</span>
+    <span class="name">AYA.BANKING</span>
+    <span class="sub">Banking für alle Menschen.</span>
+    <span class="desc">Eine Banking-Ebene über Partnerbanken: Konto, selbstbestimmte digitale Identität und NECO-Grundeinkommen für jeden verifizierten Menschen, in einer App.</span>
+  </span>
+  <span class="arr" aria-hidden="true">↗</span>
+</a><a class="tile rv" href="#neco" data-group="wirkung" style="--d:0.08s">
+  <img src="img/p-neco.jpg" style="object-position:56% 50%" alt="" loading="lazy">
+  <span class="shade" aria-hidden="true"></span>
+  <span class="status">Langfristige Vision</span>
+  <svg class="ico" viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="16" width="30" height="16" rx="2"/><rect x="8" y="48" width="30" height="16" rx="2"/><path d="M38 24c14 0 16 14 30 14M38 56c14 0 16-14 30-14"/><ellipse cx="92" cy="26" rx="20" ry="7"/><path d="M72 26v30c0 4 9 7 20 7s20-3 20-7V26"/></svg>
+  <span class="body">
+    <span class="cat">Gemeingüter</span>
+    <span class="name">NECO</span>
+    <span class="sub">Erträge aus regenerativen Projekten teilen.</span>
+    <span class="desc">Ein Teil der Erträge aus geprüften Projekten könnte in einen gemeinsamen Fonds fließen.</span>
+  </span>
+  <span class="arr" aria-hidden="true">↗</span>
+</a><a class="tile rv" href="#aya-ocean" data-group="wirkung" style="--d:0.16s">
+  <img src="img/p-aya-ocean.jpg" style="object-position:62% 50%" alt="" loading="lazy">
+  <span class="shade" aria-hidden="true"></span>
+  <span class="status">Pilotvorschlag</span>
+  <svg class="ico" viewBox="0 0 120 90" aria-hidden="true"><path d="M6 30c10-6 20 6 30 0s20 6 30 0 20 6 30 0 14 4 18 2"/><path d="M40 78c-4-16 0-30 8-42M52 78c0-14 4-24 12-34M64 78c2-12 8-20 16-26M76 78c2-8 6-14 12-18"/></svg>
+  <span class="body">
+    <span class="cat">Meeresschutz</span>
+    <span class="name">AYA OCEAN</span>
+    <span class="sub">Meeresschutz, nachvollziehbar finanziert.</span>
+    <span class="desc">Schutz und Wiederherstellung von Meeresökosystemen, etwa Seegras oder Mangroven.</span>
+  </span>
+  <span class="arr" aria-hidden="true">↗</span>
+</a></div>
+</section>
+<section class="field" data-group="energie" aria-labelledby="f-energie">
+  <div class="field-head"><h2 id="f-energie">Energie und Hardware</h2><p>Geräte, die sich laden, reparieren und weiterverwenden lassen.</p></div>
+  <div class="tiles"><a class="tile rv" href="#technovator" data-group="energie" style="--d:0.00s">
+  <img src="img/p-technovator.jpg" style="object-position:50% 50%" alt="" loading="lazy">
+  <span class="shade" aria-hidden="true"></span>
+  <span class="status">Einsatzfälle in Prüfung</span>
+  <svg class="ico" viewBox="0 0 120 90" aria-hidden="true"><circle cx="18" cy="40" r="10"/><circle cx="18" cy="40" r="2.5"/><circle cx="102" cy="40" r="10"/><circle cx="102" cy="40" r="2.5"/><path d="M28 34c18-14 46 14 64 0M28 46c18 14 46-14 64 0"/></svg>
+  <span class="body">
+    <span class="cat">Energie · Technologie</span>
+    <span class="name">Technovator</span>
+    <span class="sub">Energie ohne Kabel.</span>
+    <span class="desc">Drahtlose Energieübertragung. AYA untersucht, wo kontaktloses Laden im Alltag den größten Unterschied macht.</span>
+  </span>
+  <span class="arr" aria-hidden="true">↗</span>
+</a><a class="tile rv" href="#tadus-cortex" data-group="energie" style="--d:0.08s">
+  <img src="img/p-tadus-cortex.jpg" style="object-position:62% 50%" alt="" loading="lazy">
+  <span class="shade" aria-hidden="true"></span>
+  <span class="status">Kooperationsvorschlag</span>
+  <svg class="ico" viewBox="0 0 120 90" aria-hidden="true"><rect x="14" y="18" width="70" height="46" rx="4"/><path d="M14 54h70"/><circle cx="49" cy="59" r="1.5"/><path d="M92 26c6 5 6 15 0 20M100 20c10 9 10 23 0 32"/></svg>
+  <span class="body">
+    <span class="cat">Agrar und Mobilität</span>
+    <span class="name">Tadus Cortex</span>
+    <span class="sub">Ein Bildschirm für Kabine und Hof.</span>
+    <span class="desc">Ein herausnehmbares Bedienterminal für den elektrischen Traktor TADUS T16.20.</span>
+  </span>
+  <span class="arr" aria-hidden="true">↗</span>
+</a><a class="tile rv" href="#green-blueprint" data-group="energie" style="--d:0.16s">
+  <img src="img/p-green-blueprint.jpg" style="object-position:30% 50%" alt="" loading="lazy">
+  <span class="shade" aria-hidden="true"></span>
+  <span class="status">Produktion im Aufbau</span>
+  <svg class="ico" viewBox="0 0 120 90" aria-hidden="true"><path d="M60 10c14 19 26 33 26 49a26 26 0 0 1-52 0c0-16 12-30 26-49z"/><path d="M60 80V52"/><path d="M60 64l12-10"/><path d="M60 58l-9-8"/></svg>
+  <span class="body">
+    <span class="cat">Energie und Kreislauf</span>
+    <span class="name">The Green Blueprint</span>
+    <span class="sub">Kraftstoff vom Acker, ohne Umbau.</span>
+    <span class="desc">Plantanol und BioWorld: Kraftstoff aus Pflanzenöl, der in bestehenden Dieselmotoren fährt, eingebettet in eine regionale Kreislaufwirtschaft.</span>
+  </span>
+  <span class="arr" aria-hidden="true">↗</span>
+</a></div>
+</section>
+
+  </div>
+  <section class="dark net-sec" aria-labelledby="t-netz">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="net-head">
+        <h2 id="t-netz" class="rv">Wie die Vorhaben <span class="grad">ineinander&shy;greifen.</span></h2>
+        <div class="rv" style="--d:.08s">
+          <p>Die neun Vorhaben sind kein loses Portfolio. Einige liefern genau das, was andere brauchen: Strom ohne Kabel, eine eigene digitale Identität, prüfbare Nachweise. Wählen Sie ein Vorhaben aus, und Sie sehen, womit es verbunden ist und warum.</p>
+          <span class="note">Stand der Verbindungen: Vorschläge und Konzepte</span>
+        </div>
+      </div>
+      <svg class="net" id="net" viewBox="0 0 1000 560" role="img" aria-label="Netz der Verbindungen zwischen den neun Vorhaben">
+        <text class="colh" x="170" y="22" text-anchor="middle">ENERGIE UND HARDWARE</text><text class="colh" x="500" y="22" text-anchor="middle">DIGITALE RÄUME UND IDENTITÄT</text><text class="colh" x="830" y="22" text-anchor="middle">GEMEINGÜTER UND WIRKUNG</text>
+        <g><path class="edge" fill="none" data-a="technovator" data-b="tadus-cortex" d="M170 90C50 120 50 250 170 280"/><path class="edge" fill="none" data-a="tadus-cortex" data-b="green-blueprint" d="M170 280C50 310 50 440 170 470"/><path class="edge" fill="none" data-a="technovator" data-b="green-blueprint" d="M170 90C300 150 300 410 170 470"/><path class="edge" fill="none" data-a="green-blueprint" data-b="aya-ocean" d="M170 470C380 552 620 552 830 470"/><path class="edge" fill="none" data-a="aya-world" data-b="aya-banking" d="M500 90L830 90"/><path class="edge" fill="none" data-a="woda-once" data-b="aya-world" d="M500 280C380 310 380 60 500 90"/><path class="edge" fill="none" data-a="woda-once" data-b="aya-ocean" d="M500 280L830 470"/><path class="edge" fill="none" data-a="woda-once" data-b="neco" d="M500 280L830 280"/><path class="edge" fill="none" data-a="aya-ocean" data-b="neco" d="M830 470C950 500 950 250 830 280"/><path class="edge" fill="none" data-a="neco" data-b="aya-banking" d="M830 280C950 310 950 60 830 90"/></g>
+        <g><g class="node" data-k="technovator" tabindex="0" role="button" aria-label="Technovator: Verbindungen zeigen" transform="translate(170 90)"><circle r="11"/><circle class="halo" r="22"/><text y="44" text-anchor="middle">Technovator</text></g><g class="node" data-k="tadus-cortex" tabindex="0" role="button" aria-label="Tadus Cortex: Verbindungen zeigen" transform="translate(170 280)"><circle r="11"/><circle class="halo" r="22"/><text y="44" text-anchor="middle">Tadus Cortex</text></g><g class="node" data-k="green-blueprint" tabindex="0" role="button" aria-label="Green Blueprint: Verbindungen zeigen" transform="translate(170 470)"><circle r="11"/><circle class="halo" r="22"/><text y="44" text-anchor="middle">Green Blueprint</text></g><g class="node" data-k="aya-world" tabindex="0" role="button" aria-label="AYA.WORLD: Verbindungen zeigen" transform="translate(500 90)"><circle r="11"/><circle class="halo" r="22"/><text y="44" text-anchor="middle">AYA.WORLD</text></g><g class="node" data-k="woda-once" tabindex="0" role="button" aria-label="WODA:ONCE: Verbindungen zeigen" transform="translate(500 280)"><circle r="11"/><circle class="halo" r="22"/><text y="44" text-anchor="middle">WODA:ONCE</text></g><g class="node" data-k="futuremultiverse" tabindex="0" role="button" aria-label="FutureMultiverse: Verbindungen zeigen" transform="translate(500 470)"><circle r="11"/><circle class="halo" r="22"/><text y="44" text-anchor="middle">FutureMultiverse</text></g><g class="node" data-k="aya-banking" tabindex="0" role="button" aria-label="AYA.BANKING: Verbindungen zeigen" transform="translate(830 90)"><circle r="11"/><circle class="halo" r="22"/><text y="44" text-anchor="middle">AYA.BANKING</text></g><g class="node" data-k="neco" tabindex="0" role="button" aria-label="NECO: Verbindungen zeigen" transform="translate(830 280)"><circle r="11"/><circle class="halo" r="22"/><text y="44" text-anchor="middle">NECO</text></g><g class="node" data-k="aya-ocean" tabindex="0" role="button" aria-label="AYA OCEAN: Verbindungen zeigen" transform="translate(830 470)"><circle r="11"/><circle class="halo" r="22"/><text y="44" text-anchor="middle">AYA OCEAN</text></g></g>
+      </svg>
+      <ul class="links" id="links"><li data-a="technovator" data-b="tadus-cortex"><span class="pair">Technovator <i>↔</i> Tadus Cortex</span><span class="why">Technovator könnte das Terminal von Tadus Cortex in der Kabine kabellos mit Strom versorgen.</span></li><li data-a="tadus-cortex" data-b="green-blueprint"><span class="pair">Tadus Cortex <i>↔</i> Green Blueprint</span><span class="why">Beide setzen bei der Landwirtschaft an: TADUS CORTEX mit dem Cockpit für den elektrischen Hof, The Green Blueprint mit Kraftstoff vom Acker für die Dieselmaschinen, die heute schon fahren.</span></li><li data-a="technovator" data-b="green-blueprint"><span class="pair">Technovator <i>↔</i> Green Blueprint</span><span class="why">Zwei Wege aus der fossilen Energie: TechNovator überträgt Strom ohne Kabel, The Green Blueprint ersetzt fossilen Diesel ohne Umbau am Motor.</span></li><li data-a="green-blueprint" data-b="aya-ocean"><span class="pair">Green Blueprint <i>↔</i> AYA OCEAN</span><span class="why">Beide zielen auf messbare Wirkung für das Klima: AYA OCEAN über den Schutz von Meeresökosystemen, The Green Blueprint über Biokohle, die Kohlenstoff im Boden speichert.</span></li><li data-a="aya-world" data-b="aya-banking"><span class="pair">AYA.WORLD <i>↔</i> AYA.BANKING</span><span class="why">Beide setzen auf eine selbstbestimmte digitale Identität, die den Menschen selbst gehört.</span></li><li data-a="woda-once" data-b="aya-world"><span class="pair">WODA:ONCE <i>↔</i> AYA.WORLD</span><span class="why">WODA:ONCE verknüpft die Identitäten aus AYA.WORLD mit Projektdaten und Nachweisen.</span></li><li data-a="woda-once" data-b="aya-ocean"><span class="pair">WODA:ONCE <i>↔</i> AYA OCEAN</span><span class="why">WODA:ONCE soll Messdaten von AYA OCEAN eindeutig ihrer Quelle zuordnen und so prüfbar machen.</span></li><li data-a="woda-once" data-b="neco"><span class="pair">WODA:ONCE <i>↔</i> NECO</span><span class="why">Ein Projekt gilt für NECO erst dann als geprüft, wenn WODA:ONCE die Nachweise dafür liefert.</span></li><li data-a="aya-ocean" data-b="neco"><span class="pair">AYA OCEAN <i>↔</i> NECO</span><span class="why">Beide sollen Menschen und Planet etwas zurückgeben: AYA OCEAN über Alltagszahlungen für das Meer, NECO als Währung für das Gemeinwohl.</span></li><li data-a="neco" data-b="aya-banking"><span class="pair">NECO <i>↔</i> AYA.BANKING</span><span class="why">NECO ist die Währung hinter dem Grundeinkommen, das AYA.BANKING jedem verifizierten Menschen auszahlen soll.</span></li></ul>
+    </div>
+  </section>
+  <section class="kontakt" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Kontakt</span>
+      <h2 class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ ANSATZ ============ -->
+<main class="view sub" data-view="ansatz" hidden>
+  <div class="wrap">
+    <section class="p-head">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><span>Ansatz</span></div>
+      <div class="p-intro">
+        <h1 class="rv" style="--d:.06s">Wir gestalten den <span class="grad">Übergang.</span></h1>
+        <p class="lead rv" style="--d:.12s">Wir leben in einer Zeit des Umbruchs. Künstliche Intelligenz verändert, wie Unternehmen arbeiten und wofür Menschen gebraucht werden. Acht Milliarden Menschen teilen Ressourcen, die knapper werden. Und ein Finanzsystem, das auf immer neue Schulden und endloses Wachstum baut, stößt an seine Grenzen.</p>
+      </div>
+    </section>
+  </div>
+  <div class="wrap">
+    <section class="sec">
+      <div class="mf-grid">
+        <div style="display:grid;gap:14px"><span class="mono rv">Manifest</span><h2 class="h-l rv">Solche Zeiten lassen sich <span class="grad">gestalten.</span></h2></div>
+        <div class="mf-copy"><p class="big rv">Solche Zeiten lassen sich nicht aussitzen. Sie lassen sich gestalten.</p><p class="rv" style="--d:.08s">AYA ist eine Werkstatt für diesen Übergang. Wir beschreiben nicht nur, wie eine gerechtere und widerstandsfähigere Welt aussehen könnte. Wir bauen die Tools dafür: konkret, erprobbar und offen für alle, die mitgestalten wollen.</p></div>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="mf-grid">
+        <div style="display:grid;gap:14px"><span class="mono rv">Den Menschen in die Mitte stellen</span><h2 class="h-l rv">Was uns zu Menschen <span class="grad">macht.</span></h2></div>
+        <div class="mf-copy"><p class="big rv">Wenn Maschinen rechnen, schreiben und steuern, stellt sich eine alte Frage neu: Was macht uns als Menschen aus? Unsere Antwort: Zuwendung, Vertrauen, Neugier, die Fähigkeit, füreinander da zu sein. KI soll diese Fähigkeiten stärken, nicht an den Rand drängen.</p><p class="rv" style="--d:.08s">Deshalb bewerten wir Arbeit neu. Empathiearbeit, also alles, was Menschen füreinander tun, bekommt einen neuen Stellenwert und eine gerechte Vergütung. Das reicht von der Kinderbetreuung bis zur Erwachsenenbildung, von der Pflege bis zur Nachbarschaftshilfe, von Räumen für Selbsterfahrung bis zu regionalen Marktplätzen, auf denen Menschen sich begegnen und teilen, was sie können. KI übernimmt die Routine. Den Menschen bleibt mehr Zeit für das, was zutiefst menschlich ist.</p></div>
+      </div>
+    </section>
+    </div>
+  <section class="dark film-sec">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="film-grid">
+        <div class="film-copy">
+          <span class="mono rv">Manifest-Film</span>
+          <h2 class="h-l rv" style="--d:.06s">Unser Manifest<br><span class="grad">in 82 Sekunden.</span></h2>
+          <p class="rv" style="--d:.12s">Warum es AYA gibt und wo wir ansetzen: der Mensch im Mittelpunkt, sieben Hebel, zwei Säulen.</p>
+        </div>
+        <figure class="film film-live rv" style="--d:.1s"><video data-v45="media/manifest-film-de-45.mp4" data-p45="media/manifest-film-de-45-poster.jpg" controls preload="metadata" playsinline poster="media/manifest-film-de-poster.jpg" aria-label="Manifest-Film von AYA"><source src="media/manifest-film-de.mp4" type="video/mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec" id="hebel">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Sieben Hebel</span><h2 class="h-l rv">Wo wir <span class="grad">ansetzen.</span></h2></div></div>
+      <div class="lv-feature rv"><div class="lv-in"><span class="no">Hebel 01</span><h3>Menschsein im Mittelpunkt</h3><p>Fürsorge, Bildung und Begegnung sind Arbeit, die zählt, und sie wird fair vergütet. KI unterstützt, damit Menschen mehr Zeit füreinander haben.</p><span class="tools">NECO-Vergütung für Empathiearbeit · regionale Marktplätze</span></div><img src="img/b5-gegenlicht.jpg" alt="Seifenblasen im warmen Gegenlicht" loading="lazy"></div>
+      <div class="levers"><article class="lever rv" style="--d:0.00s"><span class="no">Hebel 02</span><h3>Geld, das dem Gemeinwohl dient</h3><p>Ein Geldkreislauf, der Beiträge zur Gemeinschaft belohnt statt Spekulation.</p><span class="tools"><a href="#neco">NECO</a> · <a href="#aya-banking">AYA.BANKING</a></span></article><article class="lever rv" style="--d:0.08s"><span class="no">Hebel 03</span><h3>Eine Basis für jeden Menschen</h3><p>Wenn Maschinen immer mehr Arbeit übernehmen, braucht jeder Mensch ein sicheres Fundament.</p><span class="tools"><a href="#aya-banking">Das NECO-Grundeinkommen</a></span></article><article class="lever rv" style="--d:0.16s"><span class="no">Hebel 04</span><h3>Selbstbestimmung statt Abhängigkeit</h3><p>Identität und Daten gehören den Menschen, nicht den Plattformen. Offene Protokolle statt geschlossener Systeme.</p><span class="tools"><a href="#aya-world">AYA.WORLD</a> · <a href="#woda-once">WODA:ONCE</a></span></article><article class="lever rv" style="--d:0.00s"><span class="no">Hebel 05</span><h3>Stärke aus der Region</h3><p>Wertschöpfung, Energie und Entscheidungen bleiben dort, wo Menschen leben.</p><span class="tools">Erstes Reallabor: Münsing im Fünfseenland</span></article><article class="lever rv" style="--d:0.08s"><span class="no">Hebel 06</span><h3>Technik, die bleibt</h3><p>Modular, reparierbar, erweiterbar. Geräte, die mitwachsen, statt nach drei Jahren im Müll zu landen.</p><span class="tools">Vorhaben: <a href="#projekte">modulare Hardware und kabellose Energie</a></span></article><article class="lever rv" style="--d:0.16s"><span class="no">Hebel 07</span><h3>Natur als gemeinsames Vermögen</h3><p>Wiederherstellung messbar machen und aus dem Alltag finanzieren.</p><span class="tools"><a href="#aya-ocean">AYA OCEAN</a></span></article></div>
+    </section>
+  </div>
+  <section class="dark" id="saeulen">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div style="display:grid;gap:16px;margin-bottom:40px"><span class="mono rv">Zwei Säulen, ein Kreislauf</span><h2 class="h-l rv">Gemeinwohl <span class="grad">und Business.</span></h2></div>
+      <div class="pillars rv">
+        <div class="pillar"><span class="tag">Gemeinwohl</span><h3>AYA Commons</h3><p>Hält, was allen gehören soll: offene Protokolle, das NECO-Grundeinkommen, den Meeres-Pool von AYA OCEAN.</p></div>
+        <div class="pl-link" aria-hidden="true">⟷<br>ein Kreislauf</div>
+        <div class="pillar"><span class="tag">Business</span><h3>AYA Holding</h3><p>Baut daraus tragfähige Unternehmen, gemeinsam mit Partnern aus Industrie und Kapital. Ein fester Anteil ihrer Erträge fließt zurück ins Gemeinwohl.</p></div>
+      </div>
+      <p class="pl-note rv">So finanziert das Geschäft die Gemeingüter, und die Gemeingüter geben dem Geschäft seinen Sinn.</p>
+      <div class="links rv" style="margin-top:28px"><a class="more" href="#invest">Beteiligen</a></div>
+    </div>
+  </section>
+  <section class="wand-light" aria-label="Die gemeinsame Wand" data-parallax=".08">
+    <img class="wl-bg" src="img/b4-perlmuttschimmer.jpg" alt="Perlmuttschimmer auf einer Seifenhaut">
+    <div class="wl-veil" aria-hidden="true"></div>
+    <div class="wrap wl-inner">
+      <div class="wand">
+        <span class="mono rv">Der Ausgangspunkt</span>
+        <figure class="quote-d">
+          <h2 class="qd"><span class="grad">Eng verbunden.<br>Ganz eigenständig.</span></h2>
+        </figure>
+        <div class="body"><p class="rv">Jede Blase ist eine Vision auf dem Weg in die Welt. Sie behält ihren eigenen Raum und teilt ihre Wände mit anderen. So sieht Zusammenarbeit bei AYA aus.</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Der Weg</span><h2 class="h-l rv">So entsteht ein <span class="grad">Vorhaben.</span></h2></div></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>Zusammenbringen</b><p>Technologieentwickler, Anwender und mögliche Finanzierungspartner kommen an einen Tisch.</p></div><div class="col rv" style="--d:0.08s"><b>Klären</b><p>Gemeinsam klären sie, was gebraucht wird und was sich als Erstes erproben lässt.</p></div><div class="col rv" style="--d:0.16s"><b>Weitertragen</b><p>Andere greifen den Impuls auf und entwickeln die Idee an ihren eigenen Orten weiter.</p></div></div>
+    </section>
+  </div>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Ein Tag im Fünfseenland</span><h2 class="h-l rv">Ein Tag, <span class="grad">sieben Hebel.</span></h2></div></div>
+      <div class="career"><p class="intro-p rv">Wie die Tools zusammenwirken, zeigt sich am besten im Alltag. Ein beispielhafter Tag in einem Dorf im bayerischen Fünfseenland, in ein paar Jahren.</p><div class="rows rv"><div><b><span class="when">6:30 Uhr</span>Modulares Terminal</b><p>Anna nimmt das Terminal aus der Halterung und setzt es in ihren Elektro-Traktor. Unterwegs lädt es ohne Kabel. Es ist dafür gebaut, repariert statt ersetzt zu werden.</p></div><div><b><span class="when">8:00 Uhr</span>NECO-Grundeinkommen</b><p>Ben hat seinen Job in der Buchhaltung an eine KI verloren. Ein Grundeinkommen gab ihm die Freiheit, neu anzufangen: Jetzt macht er eine Ausbildung zum Landwirt.</p></div><div><b><span class="when">9:00 Uhr</span>Empathiearbeit</b><p>Lena kümmert sich um die Kleinsten im Dorf. Den Papierkram erledigt die KI. So bleibt ihr mehr Zeit für die Kinder, und ihre Arbeit wird fair bezahlt.</p></div><div><b><span class="when">10:30 Uhr</span>Regionaler Marktplatz · NECO</b><p>Auf dem Markt tauschen Menschen mehr als Gemüse: Reparaturen, Nachhilfe, eine helfende Hand für Ältere. Bezahlt wird mit NECO über AYA.BANKING, das Geld bleibt im Ort.</p></div><div><b><span class="when">13:00 Uhr</span>WODA:ONCE</b><p>Anna erfasst Bodendaten und den neuen Blühstreifen ein einziges Mal, direkt an der Quelle. Prüfen kann sie jeder, dem Anna es erlaubt.</p></div><div><b><span class="when">15:00 Uhr</span>AYA.WORLD</b><p>Bei der Bio-Kontrolle teilt Anna nur, was die Prüfung braucht, direkt aus ihrer eigenen Wallet.</p></div><div><b><span class="when">16:00 Uhr</span>Empathiearbeit</b><p>Lena besucht Herrn Maier. Eine Stunde lesen, zuhören, lachen. Auch das ist Arbeit.</p></div><div><b><span class="when">17:30 Uhr</span>AYA OCEAN</b><p>Schüler messen die Wasserqualität im Starnberger See. Ein kleiner Anteil jeder Zahlung des Tages fließt in seinen Schutz.</p></div><div><b><span class="when">18:30 Uhr</span>Gemeinsam lernen</b><p>Im Lernhaus büffelt Ben Bodenkunde, und Jugendliche zeigen ihren Großeltern, wie man mit KI arbeitet.</p></div><div><b><span class="when">19:30 Uhr</span>AYA.WORLD</b><p>Das Dorf entscheidet über eine neue Solaranlage: eine Person, eine Stimme. Jede Stimme ist geprüft, und niemand muss dafür persönliche Daten preisgeben.</p></div></div></div>
+      <p class="story-note rv">Beispielhaftes Szenario. Die Vorhaben stehen an unterschiedlichen Punkten, vom Konzept bis zur geprüften Technologie.</p>
+    </section>
+  </div>
+  <section class="dark film-sec">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="film-grid">
+        <div class="film-copy">
+          <span class="mono rv">Film</span>
+          <h2 class="h-l rv" style="--d:.06s">Ein Tag im Fünfseenland<br><span class="grad">in 100 Sekunden.</span></h2>
+          <p class="rv" style="--d:.12s">Anna, Ben und Lena zeigen, wie sich die Tools von AYA im Alltag anfühlen könnten. Beispielhaft, aber konkret.</p>
+        </div>
+        <figure class="film film-live rv" style="--d:.1s"><video data-v45="media/fuenfseenland-film-de-45.mp4" data-p45="media/fuenfseenland-film-de-45-poster.jpg" controls preload="metadata" playsinline poster="media/fuenfseenland-film-de-poster.jpg" aria-label="Film: Ein Tag im Fünfseenland"><source src="media/fuenfseenland-film-de.mp4" type="video/mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec mf-close">
+      <div class="mf-grid">
+        <div style="display:grid;gap:14px"><span class="mono rv">Unsere Überzeugung</span><h2 class="h-l rv">Viele Schritte <span class="grad">statt der einen Lösung.</span></h2></div>
+        <div class="mf-copy"><p class="rv">Wir glauben nicht an den einen großen Wurf. Wir glauben an viele konkrete Schritte, die sich gegenseitig tragen, wie Blasen, die eine gemeinsame Wand teilen. Die Zukunft ist nichts, worauf wir warten. Wir bauen sie. Gemeinsam.</p></div>
+      </div>
+    </section>
+  </div>
+  <section class="kontakt" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Kontakt</span>
+      <h2 class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ HANS-PETER HUBER ============ -->
+<main class="view sub" data-view="hans-peter-huber" hidden>
+  <div class="wrap">
+    <section class="p-head">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><span>Hans-Peter Huber</span></div>
+      <div class="p-grid">
+        <div style="display:grid;gap:22px"><h1 class="rv" style="--d:.06s">Hans-Peter<br><span class="grad">Huber</span></h1><p class="lead rv" style="--d:.12s">Ingenieur, Unternehmer, digitaler Bürgermeister von Münsing und Impulsgeber von AYA.</p></div>
+      </div>
+    </section>
+  </div>
+  <figure class="p-full has-facts hph-over" data-parallax=".1"><img src="img/b8-y-fuge.jpg" alt="Drei Seifenblasen treffen sich an einer gemeinsamen Wand in einer Y-Fuge" style="object-position:50% 45%"><span class="pf-shade" aria-hidden="true"></span><div class="wrap pf-wrap">
+      <figure class="portrait hph-portrait rv"><div class="frame"><img src="img/hp-huber-portrait.jpg" alt="Porträt von Hans-Peter Huber vor einer schillernden Lichtmembran"></div><figcaption>Hans-Peter Huber, Impulsgeber von AYA</figcaption></figure>
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Der Impuls</span><h2 class="h-l rv">Visionen, Vorhaben, <span class="grad">Begegnungen.</span></h2></div></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>Visionen</b><p>Er entwickelt Ideen mit langem Atem und macht daraus konkrete Vorhaben.</p></div><div class="col rv" style="--d:0.08s"><b>Menschen</b><p>Er bringt Menschen zusammen, die unterschiedliche Erfahrungen, Fähigkeiten und Möglichkeiten einbringen.</p></div><div class="col rv" style="--d:0.16s"><b>Rahmen</b><p>AYA gibt diesen Begegnungen einen Rahmen, aus dem erste Projekte entstehen.</p></div></div>
+  </div></figure>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Werdegang</span><h2 class="h-l rv">Ingenieur, Unternehmer, <span class="grad">Imagineer.</span></h2></div></div>
+      <div class="career"><p class="intro-p rv">Hans-Peter Huber verbindet Maschinenbau, IT und Wirtschaft. Seit vielen Jahren arbeitet er als Unternehmer und Teamleiter an der Schnittstelle von Technologie, Finanzen und digitaler Infrastruktur, meist mit internationalen, interdisziplinären Teams. Zu Hause ist er im Fünfseenland zwischen Holzhausen und München.</p><div class="rows rv"><div><b><span class="when">Heute</span>Digitaler Bürgermeister von Münsing</b><p>In Münsing am Starnberger See will er AYA zuerst regional umsetzen: erst gemeinsam mit den Menschen vor Ort erprobt, dann für alle geöffnet.</p></div><div><b><span class="when">Seit 2017</span>NECO Finance</b><p>Präsident und Miterfinder. Eine digitale, nachhaltige Währung, die ein Grundeinkommen und Gemeinwohlprojekte finanzieren soll.</p></div><div><b><span class="when">Seit 2017</span>Cerulean Circle GmbH</b><p>Imagineer hinter WODA, kurz für „write once, deploy anywhere“: eine quelloffene, dezentrale Betriebsschicht für das Web, die Geräte und digitale Dienste verbindet.</p></div><div><b><span class="when">Seit 2020</span>FutureMultiverse</b><p>Imagineer. Neue Energiekonzepte, dezentrale Ökosysteme und Formate wie das FUTUREFORUM.</p></div><div><b><span class="when">Seit 2023</span>united-domains AG</b><p>Freier Mitarbeiter für Krypto-Zahlungen und dezentrale Identität (DID).</p></div></div></div>
+    </section>
+    <section class="sec">
+      <div class="mf-grid">
+        <div style="display:grid;gap:14px"><span class="mono rv">Aus der Region, für alle</span><h2 class="h-l rv">Münsing als <span class="grad">Ausgangspunkt.</span></h2></div>
+        <div class="mf-copy"><p class="big rv">Als digitaler Bürgermeister von Münsing will Hans-Peter Huber AYA dort beginnen, wo er lebt: in einem Dorf am Starnberger See, im bayerischen Fünfseenland.</p><p class="rv" style="--d:.08s">Hier lassen sich die Tools im Alltag erproben, mit Bürgerinnen und Bürgern, lokalen Betrieben und Höfen. Was sich in Münsing bewährt, soll danach Menschen überall offenstehen.</p></div>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Stärken</span></div></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>Innovation und Technologie</b><p>Innovationsstrategie, Technologiemanagement, Forschung und Entwicklung.</p></div><div class="col rv" style="--d:0.08s"><b>Strategie und Partnerschaften</b><p>Geschäftsstrategie, Geschäftsentwicklung, Verhandlung und Lösungsfindung.</p></div><div class="col rv" style="--d:0.16s"><b>Kommunikation</b><p>Präsentation, Kreativität und Marketing, auch als Keynote-Speaker auf Branchenveranstaltungen.</p></div></div>
+    </section>
+  </div>
+  <section class="dark">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Seine Vorhaben</span><h2 class="h-l rv">Neun Vorhaben, ein <span class="grad">Impuls.</span></h2></div><a class="more rv" href="#projekte">Alle Projekte</a></div>
+      <div class="ventures">
+        <a class="venture rv" href="#aya-banking"><span class="tag">Banking · Konzept</span><h3 class="name">AYA.BANKING</h3><p>Banking für alle Menschen.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.08s" href="#futuremultiverse"><span class="tag">Digitale Räume · Plattformidee</span><h3 class="name">FutureMultiverse</h3><p>Reale Orte digital erleben.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.16s" href="#aya-world"><span class="tag">Digitale Identität · Integrationsvorschlag</span><h3 class="name">AYA.WORLD</h3><p>Digitale Identität selbst verwalten.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.24s" href="#woda-once"><span class="tag">Digitale Infrastruktur · Open Source</span><h3 class="name">WODA:ONCE</h3><p>Das Web wird objektorientiert.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.32s" href="#aya-ocean"><span class="tag">Meeresschutz · Pilotvorschlag</span><h3 class="name">AYA OCEAN</h3><p>Meeresschutz, nachvollziehbar finanziert.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.40s" href="#neco"><span class="tag">Gemeingüter · Langfristige Vision</span><h3 class="name">NECO</h3><p>Erträge aus regenerativen Projekten teilen.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.48s" href="#technovator"><span class="tag">Energie · Technologie</span><h3 class="name">TechNovator ULTRA</h3><p>Energie ohne Steckkontakt.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.56s" href="#tadus-cortex"><span class="tag">Agrar · Kooperationsvorschlag</span><h3 class="name">TADUS CORTEX</h3><p>Bedienterminal für einen elektrischen Traktor.</p><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="venture rv" style="--d:0.64s" href="#green-blueprint"><span class="tag">Energie · Kreislauf</span><h3 class="name">THE GREEN BLUEPRINT</h3><p>Pflanzenöl-Kraftstoff und Kreislaufwirtschaft.</p><span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="kontakt" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Kontakt</span>
+      <h2 class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ INVEST ============ -->
+<main class="view sub" data-view="invest" hidden>
+  <div class="wrap">
+    <section class="p-head">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><span>Beteiligen</span></div>
+      <div class="p-intro">
+        <h1 class="rv" style="--d:.06s">Investieren in das, was <span class="grad">verbindet.</span></h1>
+        <p class="lead rv" style="--d:.12s">AYA verbindet neun Vorhaben aus Energie, Hardware, Identität und Gemeingütern. Sie können sie als Investor, als Förderer oder als Industriepartner unterstützen. Jeder Weg hat seinen eigenen Ertrag: finanziell, als messbare Wirkung oder als strategischer Vorsprung. Oft ist es alles zugleich.</p>
+      </div>
+    </section>
+  </div>
+  <section class="dark film-sec">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="film-grid">
+        <div class="film-copy">
+          <span class="mono rv">Erklärfilm</span>
+          <h2 class="h-l rv" style="--d:.06s">Beteiligen<br><span class="grad">in 103 Sekunden.</span></h2>
+          <p class="rv" style="--d:.12s">Drei Wege, zwei Säulen, ein Ökosystem. So lohnt sich ein Engagement bei AYA: finanziell, in der Wirkung und strategisch.</p>
+        </div>
+        <figure class="film film-live rv" style="--d:.1s"><video data-v45="media/invest-film-de-45.mp4" data-p45="media/invest-film-de-45-poster.jpg" controls preload="metadata" playsinline poster="media/invest-film-de-poster.jpg" aria-label="AYA-Erklärfilm zum Beteiligen"><source src="media/invest-film-de.mp4" type="video/mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Drei Wege, sich zu beteiligen</span><h2 class="h-l rv">Jeder Weg hat <span class="grad">einen Ertrag.</span></h2></div></div>
+      <div class="paths"><article class="path rv" style="--d:0.00s"><span class="tag">01 · Investieren</span><h3>Investoren</h3><span class="ret">Ertrag: Anteile, Lizenzen, Plattformen</span><p>Mit einer Beteiligung an der AYA Holding sind Sie über ein einziges Ticket an allen Vorhaben beteiligt. Oder Sie investieren direkt in das Vorhaben, das zu Ihrem Fokus passt.</p><ul class="list"><li>Ein Ticket, neun Vorhaben: Risiko verteilt auf Energie, Hardware, Finanzen und digitale Infrastruktur</li><li>Mehrere Ertragsquellen: Beteiligungen, Lizenzeinnahmen und Plattformerlöse</li><li>Co-Investment-Rechte in späteren Runden einzelner Vorhaben</li><li>Heute Wandeldarlehen, später Anteile in einer Finanzierungsrunde</li></ul></article><article class="path rv" style="--d:0.08s"><span class="tag">02 · Fördern</span><h3>Förderer und Stiftungen</h3><span class="ret">Ertrag: belegte Wirkung</span><p>Unterstützen Sie AYA Commons, den gemeinnützigen Träger von NECO, AYA OCEAN und dem offenen Kern von WODA:ONCE.</p><ul class="list"><li>Wirkung, die sich prüfen lässt: Jede Maßnahme ist über WODA:ONCE mit ihren Daten verknüpft</li><li>Benannte Piloten, etwa das Messlabor am Starnberger See</li><li>Jeder Beitrag wird durch die Gemeinwohl-Quote der AYA Holding ergänzt</li><li>Steuerlich absetzbar, sobald AYA Commons als gemeinnützig anerkannt ist</li></ul></article><article class="path rv" style="--d:0.16s"><span class="tag">03 · Kooperieren</span><h3>Industriepartner</h3><span class="ret">Ertrag: Produkte, Märkte, Nachweise</span><p>Entwickeln Sie Produkte und Piloten gemeinsam mit den AYA-Vorhaben und ihren Partnern.</p><ul class="list"><li>Früher Zugang zu Technologie, etwa zur kabellosen Energieübertragung von TechNovator</li><li>Gemeinsame Piloten im Praxiseinsatz, etwa Traktor, Terminal und Ladetechnik in einem System</li><li>Neue Märkte und Lieferbeziehungen, etwa mit TUXEDO und Shift.eco</li><li>Verifizierte Daten für die Nachhaltigkeitsberichterstattung nach CSRD</li></ul></article></div>
+    </section>
+  </div>
+  <section class="dark">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Das Modell</span><h2 class="h-l rv">Wie Werte <span class="grad">fließen.</span></h2><p class="rv" style="max-width:60ch;margin:0;color:rgba(233,241,243,.85)">Zwei Säulen, ein Ökosystem. Kapital für Vorhaben und Mittel für das Gemeinwohl bleiben streng getrennt und stärken sich doch gegenseitig.</p></div></div>
+      <div class="flow rv">
+        <div class="stage"><span class="mono">Kapital</span><div class="box"><b>Investoren</b><p>Wandeldarlehen und Beteiligungen</p></div><div class="box"><b>Förderer</b><p>Spenden, Stiftungen, öffentliche Förderung</p></div><div class="box"><b>Partner</b><p>Know-how, Piloten, Marktzugang</p></div></div>
+        <div class="arr" aria-hidden="true"></div>
+        <div class="stage"><span class="mono">AYA</span><div class="box core"><b>AYA Holding</b><p>Baut Vorhaben mit auf und hält Anteile daran. Verdient an Beteiligungen, Studio-Leistungen, Lizenzen und Plattformerlösen.</p></div><div class="share">↓ 10 % Gemeinwohl-Quote ↓</div><div class="box core"><b>AYA Commons</b><p>Gemeinnützig. Trägt NECO, AYA OCEAN und den offenen Kern von WODA:ONCE.</p></div></div>
+        <div class="arr" aria-hidden="true"></div>
+        <div class="stage"><span class="mono">Ertrag</span><div class="box"><b>Finanziell</b><p>Wertsteigerung der Anteile, Lizenz- und Plattformerlöse</p></div><div class="box"><b>Wirkung</b><p>Belegte Daten, wiederhergestellte Ökosysteme, geteilte Erträge</p></div><div class="box"><b>Strategisch</b><p>Neue Produkte, gemeinsame Piloten, neue Märkte</p></div></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Wo jedes Vorhaben steht</span><h2 class="h-l rv">Kapital entlang von <span class="grad">Meilensteinen.</span></h2></div></div>
+      <div class="career"><p class="intro-p rv">Jedes Vorhaben hat sein eigenes Geschäftsmodell und seinen eigenen nächsten Meilenstein. Kapital fließt Schritt für Schritt: Jeder erreichte Meilenstein gibt die nächste Tranche frei.</p><div class="rows rv"><div><b><span class="when">Geprüfte Technologie</span>TechNovator ULTRA</b><p>Verdient über Lizenzen und Gebühren pro Gerät, zuerst bei Implantaten. Nächster Meilenstein: ein Medizintechnik-Partner und eine Machbarkeitsstudie für den aufladbaren Herzschrittmacher.</p></div><div><b><span class="when">Vorgeschlagene Partnerschaft</span>TADUS CORTEX</b><p>Verdient über den Verkauf des Terminals pro Traktor und ein Software-Abo pro Betrieb. Nächster Meilenstein: ein funktionsfähiger Prototyp im Feldtest im Fünfseenland.</p></div><div><b><span class="when">Partnerprojekt</span>THE GREEN BLUEPRINT</b><p>Verdient über den Verkauf von Plantanol und Presskuchen aus regionalen Anlagen. Nächster Meilenstein: der Ausbau der Anlage in Perg auf 570.000 Liter im Jahr, begleitet von einer Crowdfunding-Kampagne.</p></div><div><b><span class="when">Konzept</span>AYA.BANKING</b><p>Verdient über einen Anteil an den Karten- und Premiumgebühren der Partnerbank. Nächster Meilenstein: eine Testversion mit ersten Nutzern.</p></div><div><b><span class="when">Vorgeschlagene Integration</span>AYA.WORLD</b><p>Für Menschen kostenlos. Organisationen zahlen pro Prüfung oder Anbindung. Nächster Meilenstein: eine erste Organisation, die AYA-Nachweise im Alltag nutzt.</p></div><div><b><span class="when">Open Source</span>WODA:ONCE</b><p>Offener Kern. Verdient über Support, Hosting und zertifizierte Anbindungen. Nächster Meilenstein: die erste verifizierte Datenkette live mit AYA OCEAN.</p></div><div><b><span class="when">Plattform-Idee</span>FutureMultiverse</b><p>Verdient über Einrichtungsgebühren pro Ort sowie Ticket- und Marktplatz-Provisionen. Nächster Meilenstein: ein erster Ort als begehbarer 3D-Raum.</p></div><div><b><span class="when">Pilot geplant</span>AYA OCEAN</b><p>Teil von AYA Commons. Finanziert durch Spenden, Kleinstbeiträge aus Alltagszahlungen und Unternehmenspartnerschaften. Nächster Meilenstein: ein Jahr verifizierte Messdaten vom Starnberger See.</p></div><div><b><span class="when">Langfristige Vision</span>NECO</b><p>Teil von AYA Commons. Eine Währung für das Gemeinwohl, ohne Renditeversprechen. Nächster Meilenstein: eine rechtliche Prüfung und eine Pilotgemeinschaft.</p></div></div></div>
+      <p class="inv-note rv">Diese Seite beschreibt eine Struktur im Aufbau. Sie ist kein Angebot von Wertpapieren und verspricht keine Rendite. Zahlen und Konditionen folgen in gesonderten Unterlagen.</p>
+    </section>
+  </div>
+  <figure class="p-full has-facts" data-parallax=".1"><img src="img/b6-schaumdom-eisblau.jpg" alt="Eine Kuppel aus eisblauen Schaumblasen" style="object-position:50% 45%"><span class="pf-shade" aria-hidden="true"></span><div class="wrap pf-wrap"><div class="pf-grid n4"><div class="pf rv" style="--d:0.00s"><span class="v">9 Vorhaben</span><span class="k">ein Portfolio</span></div><div class="pf rv" style="--d:0.08s"><span class="v">2 Säulen</span><span class="k">AYA Holding und AYA Commons</span></div><div class="pf rv" style="--d:0.16s"><span class="v">10 %</span><span class="k">der Holding-Gewinne für das Gemeinwohl</span></div><div class="pf rv" style="--d:0.24s"><span class="v">3 Wege</span><span class="k">investieren, fördern, kooperieren</span></div></div><p class="pf-note">Geplante Struktur</p></div></figure>
+  <section class="kontakt" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Kontakt</span>
+      <h2 class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ KONTAKT ============ -->
+<main class="view sub" data-view="kontakt" hidden>
+  <section class="kontakt k-page" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="Zarte Perlmuttblasen im Tageslicht">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><span>Kontakt</span></div>
+      <h1 class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h1>
+      <p class="lead rv" style="--d:.12s;max-width:40ch;margin:-20px 0 40px;color:var(--kontakt)">Sie möchten ein Vorhaben mittragen, investieren oder Ihre Erfahrung einbringen? Wir freuen uns auf das Gespräch.</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Kontakt</span><h2 class="h-l rv">So erreichen Sie <span class="grad">uns.</span></h2></div></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>E-Mail</b><p>folgt</p></div><div class="col rv" style="--d:0.08s"><b>Telefon</b><p>folgt</p></div><div class="col rv" style="--d:0.16s"><b>Region</b><p>DACH und Europa</p></div></div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ TECHNOVATOR ============ -->
+<main class="view sub" data-view="technovator" hidden>
+  <div class="wrap">
+    <section class="p-head">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><a href="#projekte">Projekte</a><span>/</span><span>TechNovator ULTRA</span></div>
+      <div class="p-intro">
+        <h1 class="rv" style="--d:.06s">TechNovator <span class="grad">ULTRA</span></h1>
+        <p class="lead rv" style="--d:.12s">Was wäre, wenn Geräte ganz ohne Stecker Energie bekämen? TechNovator überträgt Energie drahtlos. Nach Angaben der Entwickler kommt das Verfahren ohne Magnetfeld, ohne elektrisches Feld und ohne gebündelte Strahlung aus.</p>
+      </div>
+    </section>
+  </div>
+  <section class="dark film-sec">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="film-grid">
+        <div class="film-copy">
+          <span class="mono rv">Erklärfilm</span>
+          <h2 class="h-l rv" style="--d:.06s">TechNovator in<br><span class="grad">103 Sekunden.</span></h2>
+          <p class="rv" style="--d:.12s">Wie Energie ohne Kabel über Distanz zu mehreren Geräten gelangt, was die Prüfung in Warschau ergab und warum der Herzschrittmacher die wichtigste Anwendung ist.</p>
+        </div>
+        <figure class="film film-live rv" style="--d:.1s"><video data-v45="media/technovator-film-de-45.mp4" data-p45="media/technovator-film-de-45-poster.jpg" controls preload="metadata" playsinline poster="media/technovator-film-de-poster.jpg" aria-label="Erklärfilm TechNovator"><source src="media/technovator-film-de.mp4" type="video/mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Erstes Produkt</span><h2 class="h-l rv">Ein Herzschrittmacher, der sich <span class="grad">von außen lädt.</span></h2></div></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>Heute</b><p>Herzschrittmacher werden alle fünf bis sieben Jahre ausgetauscht, meist nur, weil die Batterie erschöpft ist.</p></div><div class="col rv" style="--d:0.08s"><b>Mit TechNovator</b><p>Ein Empfänger im Implantat wird von außen geladen. Die wiederholte Operation entfällt.</p></div><div class="col rv" style="--d:0.16s"><b>Danach</b><p>Ein gemeinsamer Ladestandard für Implantate, von Neurostimulatoren bis zu Insulinpumpen.</p></div></div>
+    </section>
+  </div>
+  <figure class="p-full has-facts" data-parallax=".1"><img src="img/p-technovator.jpg" alt="Feine Wellen überbrücken den Luftspalt zwischen zwei Blasenhäuten" style="object-position:50% 50%"><span class="pf-shade" aria-hidden="true"></span><div class="wrap pf-wrap"><div class="pf-grid n4"><div class="pf rv" style="--d:0.00s"><span class="v">bis 95 %</span><span class="k">Wirkungsgrad</span></div><div class="pf rv" style="--d:0.08s"><span class="v">100 W</span><span class="k">Leistung, bis zu</span></div><div class="pf rv" style="--d:0.16s"><span class="v">1 m</span><span class="k">Ladeabstand, bis zu</span></div><div class="pf rv" style="--d:0.24s"><span class="v">3–30 MHz</span><span class="k">Frequenz</span></div></div><p class="pf-note">Herstellerangaben</p></div></figure>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Belege</span><h2 class="h-l rv">Geprüft und <span class="grad">gefördert.</span></h2></div></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>Sicherheitstest</b><p>Bestanden am Instytut Łączności in Warschau, Normen EN 303 417 und EN 300 330.</p></div><div class="col rv" style="--d:0.08s"><b>Messung</b><p>50 W bei 6,781 MHz, Grenzwerte eingehalten. Prüfbericht 01500949 vom 21.11.2019.</p></div><div class="col rv" style="--d:0.16s"><b>Förderung</b><p>Kofinanziert durch Horizon 2020 und das polnische Nationale Zentrum für Forschung und Entwicklung (NCBR).</p></div><div class="col rv" style="--d:0.24s"><b>Anwendungen</b><p>Implantate, Drohnen, E-Scooter, Ladeflächen in Möbeln. Auch im Terminal von TADUS CORTEX.</p></div></div>
+    </section>
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Im Detail</span><h2 class="h-l rv">Energie, die ohne Kabel <span class="grad">ankommt.</span></h2></div></div>
+      <div class="career"><p class="intro-p rv">TechNovator ULTRA ist ein System zur kabellosen Energieübertragung, entwickelt in Polen und gefördert über Horizon 2020. Nach Angaben der Entwickler nutzt es ein neues physikalisches Prinzip statt Induktion und soll deshalb körperschonend und für sensible Umgebungen geeignet sein.</p><div class="rows rv"><div><b><span class="when">Die Ausgangslage</span>Akkus und Kabel</b><p>Geräte hängen an Akkus und Kabeln. Implantate wie Herzschrittmacher müssen operiert werden, wenn die Batterie leer ist, und verbrauchte Akkus und alte Ladegeräte werden zu einem wachsenden Müllproblem.</p></div><div><b><span class="when">Das Prinzip</span>So funktioniert es</b><p>Ein Sender in Wand, Tisch oder Sitz versorgt mehrere Empfänger gleichzeitig, bis zu einem Meter entfernt. Ein Empfänger kann dabei nur 10 × 10 mm klein sein. Nach Angaben der Entwickler entstehen dabei weder Magnetfeld noch Induktion noch gerichtete Strahlung.</p></div><div><b><span class="when">Das Produkt</span>Zuerst der Herzschrittmacher</b><p>Die erste Anwendung ist ein Herzschrittmacher, der von außen geladen wird. Langfristiges Ziel ist ein gemeinsamer Ladestandard für Implantate, vom Neurostimulator bis zur Insulinpumpe.</p></div><div><b><span class="when">Weitere Märkte</span>Von der Drohne bis zum Möbelstück</b><p>Drohnen, E-Scooter, Smart-TVs und WLAN-Router, Ladeflächen in Flughäfen, Büros und Cafés sowie das TADUS-CORTEX-Terminal in der Traktorkabine.</p></div></div></div>
+    </section>
+    <section class="sec"><div class="sec-head"><h2 class="h-l rv">Weitere <span class="grad">Vorhaben.</span></h2><a class="more rv" href="#projekte">Alle Projekte</a></div><div class="cards"><article class="card"><span class="tag">Verbunden · Agrar und Mobilität</span><h3>TADUS CORTEX</h3><p>Technovator könnte das Terminal von Tadus Cortex in der Kabine kabellos mit Strom versorgen.</p><a class="more" href="#tadus-cortex">Projekt ansehen</a></article><article class="card"><span class="tag">Verbunden · Energie und Kreislauf</span><h3>THE GREEN BLUEPRINT</h3><p>Zwei Wege aus der fossilen Energie: TechNovator überträgt Strom ohne Kabel, The Green Blueprint ersetzt fossilen Diesel ohne Umbau am Motor.</p><a class="more" href="#green-blueprint">Projekt ansehen</a></article><article class="card"><span class="tag">Digitale Identität</span><h3>AYA.WORLD</h3><p>Digitale Identität selbst verwalten.</p><a class="more" href="#aya-world">Projekt ansehen</a></article></div></section>
+  </div>
+  <section class="kontakt" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Kontakt</span>
+      <h2 class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ TADUS CORTEX ============ -->
+<main class="view sub" data-view="tadus-cortex" hidden>
+  <div class="wrap">
+    <section class="p-head">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><a href="#projekte">Projekte</a><span>/</span><span>TADUS CORTEX</span></div>
+      <div class="p-intro">
+        <h1 class="rv" style="--d:.06s">TADUS <span class="grad">CORTEX</span></h1>
+        <p class="lead rv" style="--d:.12s">Ein herausnehmbares, reparierbares Bedienterminal für einen elektrischen Traktor. Felder, Maschinen und Partnersysteme auf einem Bildschirm, drahtlos geladen, geplant mit TechNovator.</p>
+      </div>
+    </section>
+  </div>
+  <section class="dark film-sec">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="film-grid">
+        <div class="film-copy">
+          <span class="mono rv">Produktfilm</span>
+          <h2 class="h-l rv" style="--d:.06s">TADUS CORTEX in<br><span class="grad">76 Sekunden.</span></h2>
+          <p class="rv" style="--d:.12s">Der elektrische Traktor TADUS T16.20 und sein Cockpit: Feldplan, Maschinen, Wetter und Drohnen auf einem Bildschirm, kabellos geladen, abends im Hofbüro.</p>
+        </div>
+        <figure class="film film-live rv" style="--d:.1s"><video data-v45="media/tadus-cortex-film-de-45.mp4" data-p45="media/tadus-cortex-film-de-45-poster.jpg" controls preload="metadata" playsinline poster="media/tadus-cortex-film-de-poster.jpg" aria-label="Produktfilm TADUS CORTEX"><source src="media/tadus-cortex-film-de.mp4" type="video/mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><h2 class="h-l rv">Im <span class="grad">Cockpit.</span></h2></div></div>
+      <div class="cards"><article class="card rv" style="--d:0.0s"><span class="tag">Felder</span><h3>Arbeitsfortschritt</h3><p>Karte mit allen Schlägen und dem Fortschritt je Feld.</p></article><article class="card rv" style="--d:0.1s"><span class="tag">Maschinen</span><h3>Fahrzeug und Geräte</h3><p>Anbaugeräte, Geschwindigkeit, Ladestand und Partnersysteme wie Drohnen im Blick.</p></article><article class="card rv" style="--d:0.2s"><span class="tag">Umgebung</span><h3>Wetter</h3><p>Wetter und Bodenfeuchte direkt neben der laufenden Arbeit.</p></article></div>
+    </section>
+  </div>
+  <figure class="p-full has-facts busy" data-parallax=".1"><img src="img/p-tadus-cortex.jpg" alt="Ein Display schwebt über seiner Halterung" style="object-position:62% 50%"><span class="pf-shade" aria-hidden="true"></span><figcaption class="tag">Visualisierung</figcaption><div class="wrap pf-wrap"><div class="pf-grid n4"><div class="pf rv" style="--d:0.00s"><span class="v">T16.20</span><span class="k">Elektrischer Traktor von TADUS</span></div><div class="pf rv" style="--d:0.08s"><span class="v">1 Terminal</span><span class="k">für Kabine und Hof</span></div><div class="pf rv" style="--d:0.16s"><span class="v">kontaktlos</span><span class="k">geladen mit TechNovator</span></div><div class="pf rv" style="--d:0.24s"><span class="v">modular</span><span class="k">als SHIFT-Gerät</span></div></div><p class="pf-note">Kooperationsvorschlag</p></div></figure>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Verbunden</span><h2 class="h-l rv">Zwei Vorhaben, <span class="grad">ein Gerät.</span></h2></div></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>SHIFTbook Aether</b><p>Das herausnehmbare Terminal, mit SHIFT OS und der Agriculture Suite.</p></div><div class="col rv" style="--d:0.08s"><b>TechNovator</b><p>Kabelloses Laden des Terminals und Energieverteilung im Fahrzeug.</p></div><div class="col rv" style="--d:0.16s"><b>Stand</b><p>Kooperationsvorschlag. Partner, Pilotbetriebe und Zeitplan folgen.</p></div></div>
+    </section>
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Im Detail</span><h2 class="h-l rv">Ein Terminal, das <span class="grad">die Kabine verlässt.</span></h2></div></div>
+      <div class="career"><p class="intro-p rv">TADUS CORTEX soll drei Partner in einem Gerät zusammenbringen: den elektrischen Traktor T16.20 von TADUS, das modulare SHIFTbook-Terminal und das kabellose Laden von TechNovator. Das Terminal soll zur Schaltzentrale des Hofs werden, in der Kabine wie im Büro.</p><div class="rows rv"><div><b><span class="when">Die Ausgangslage</span>Viele Bildschirme, viele Systeme</b><p>Höfe arbeiten mit getrennten Anzeigen für Traktor, Anbaugeräte, Schlagkartei und Wetter. Die Daten bleiben verstreut, und Geräte in der Kabine lassen sich schwer reparieren.</p></div><div><b><span class="when">Das Gerät</span>SHIFTbook Aether</b><p>Ein abnehmbares, reparierbares Terminal mit SHIFT OS und Agriculture Suite. Es dockt in der Kabine an und geht mit ins Büro.</p></div><div><b><span class="when">Auf dem Feld</span>Ein Bildschirm für den ganzen Arbeitstag</b><p>Feldplan und Fortschritt je Schlag, Anbaugeräte, Geschwindigkeit und Akkustand, Wetter und Bodenfeuchte sowie Partnersysteme wie Drohnen.</p></div><div><b><span class="when">Energie</span>Laden ohne Kontakte</b><p>TechNovator soll das Terminal in der Halterung laden und Strom im Fahrzeug verteilen, ohne Stecker, die Staub und Nässe ausgesetzt sind.</p></div></div></div>
+    </section>
+    <section class="sec"><div class="sec-head"><h2 class="h-l rv">Weitere <span class="grad">Vorhaben.</span></h2><a class="more rv" href="#projekte">Alle Projekte</a></div><div class="cards"><article class="card"><span class="tag">Verbunden · Energie · Technologie</span><h3>TechNovator ULTRA</h3><p>Technovator könnte das Terminal von Tadus Cortex in der Kabine kabellos mit Strom versorgen.</p><a class="more" href="#technovator">Projekt ansehen</a></article><article class="card"><span class="tag">Verbunden · Energie und Kreislauf</span><h3>THE GREEN BLUEPRINT</h3><p>Beide setzen bei der Landwirtschaft an: TADUS CORTEX mit dem Cockpit für den elektrischen Hof, The Green Blueprint mit Kraftstoff vom Acker für die Dieselmaschinen, die heute schon fahren.</p><a class="more" href="#green-blueprint">Projekt ansehen</a></article><article class="card"><span class="tag">Digitale Identität</span><h3>AYA.WORLD</h3><p>Digitale Identität selbst verwalten.</p><a class="more" href="#aya-world">Projekt ansehen</a></article></div></section>
+  </div>
+  <section class="kontakt" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Kontakt</span>
+      <h2 class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ THE GREEN BLUEPRINT ============ -->
+<main class="view sub" data-view="green-blueprint" hidden>
+  <div class="wrap">
+    <section class="p-head">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><a href="#projekte">Projekte</a><span>/</span><span>The Green Blueprint</span></div>
+      <div class="p-intro">
+        <span class="mono rv">Vorhaben · Energie und Kreislauf</span>
+        <h1 class="rv" style="--d:.06s">Der <span class="grad">grüne Bauplan</span> für die Zeit nach dem Öl.</h1>
+        <p class="lead rv" style="--d:.12s">The Green Blueprint verbindet Plantanol, einen Kraftstoff aus hoch gereinigtem Pflanzenöl, mit BioWorld, einer regionalen Kreislaufwirtschaft. Dieselmotoren fahren weiter wie bisher, ganz ohne Umbau. Und aus jeder Ernte entstehen Kraftstoff, Nahrung und Biokohle.</p>
+      </div>
+    </section>
+  </div>
+  <section class="dark film-sec">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="film-grid">
+        <div class="film-copy">
+          <span class="mono rv">Erklärfilm</span>
+          <h2 class="h-l h-fit rv" style="--d:.06s"><span class="fit-line">The Green Blueprint</span><br><span class="grad">in 105 Sekunden.</span></h2>
+          <p class="rv" style="--d:.12s">Vom Dieselmotor bis zum Acker: wie Plantanol ohne Umbau fährt und BioWorld aus jeder Ernte Kraftstoff, Nahrung und Biokohle macht.</p>
+        </div>
+        <figure class="film film-live rv" style="--d:.1s"><video data-v45="media/green-blueprint-film-de-45.mp4" data-p45="media/green-blueprint-film-de-45-poster.jpg" controls preload="metadata" playsinline poster="media/green-blueprint-film-de-poster.jpg" aria-label="Erklärfilm The Green Blueprint"><source src="media/green-blueprint-film-de.mp4" type="video/mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Plantanol und BioWorld</span><h2 class="h-l rv">Ein Kraftstoff, <span class="grad">ein Kreislauf.</span></h2></div></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>Drop-in statt Umbau</b><p>Plantanol ist kein gewöhnlicher Biodiesel. Statt Veresterung wird das Öl direkt eingestellt. So läuft es in jedem Standard-Dieselmotor und mischt sich in jedem Verhältnis mit fossilem Diesel.</p></div><div class="col rv" style="--d:0.08s"><b>Teller und Tank</b><p>Ein Drittel der Ölsaat wird Kraftstoff, zwei Drittel werden proteinreicher Presskuchen. Angebaut wird auf mageren Böden, Leindotter in der Steppe, Jatropha am Wüstenrand.</p></div><div class="col rv" style="--d:0.16s"><b>Ein Kreislauf ohne Abfall</b><p>BioWorld verwertet alles. Restbiomasse wird zu Verdünnern, Halme und Schalen zu Energie und Biokohle, die als Dünger in den Boden zurückgeht und dort Kohlenstoff speichert.</p></div></div>
+    </section>
+  </div>
+  <figure class="p-full has-facts" data-parallax=".1"><img src="img/p-green-blueprint.jpg" alt="Grün schimmernde Seifenblase, Sinnbild für The Green Blueprint" style="object-position:30% 50%"><span class="pf-shade" aria-hidden="true"></span><div class="wrap pf-wrap"><div class="pf-grid n5"><div class="pf rv" style="--d:0.00s"><span class="v">0</span><span class="k">Umbauten am Motor</span></div><div class="pf rv" style="--d:0.08s"><span class="v">30</span><span class="k">Linienbusse in Darmstadt umgestellt</span></div><div class="pf rv" style="--d:0.16s"><span class="v">−80&nbsp;%</span><span class="k">Ruß und Feinstaub*</span></div><div class="pf rv" style="--d:0.24s"><span class="v">1/3 · 2/3</span><span class="k">Tank und Teller</span></div><div class="pf rv" style="--d:0.32s"><span class="v">570.000&nbsp;l</span><span class="k">pro Jahr in Perg geplant</span></div></div><p class="pf-note">* nach Angaben der Entwickler · Zahlen laut Projektdossier</p></div></figure>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Im Detail</span><h2 class="h-l rv">BioWorld: <span class="grad">vier Module, kein Abfall.</span></h2></div></div>
+      <div class="career"><p class="intro-p rv">BioWorld ist als dezentrale Versorgungswirtschaft gedacht. Regional produziert, damit keine langen Transportwege entstehen und nach Angaben der Entwickler bis zu 50&nbsp;% der Wertschöpfung im jeweiligen Land bleiben. Jedes Nebenprodukt der Ernte wird weiterverwendet.</p><div class="rows rv"><div><b><span class="when">Modul 1 · planto-tec</span>Öl wird Kraftstoff und Nahrung</b><p>Ölsaaten wie Leindotter werden gepresst. Das Öl wird mit dem Additiv-Komplex DX 52 eingestellt und zu Plantanol, der Presskuchen zu proteinreicher Nahrung und Futter.</p></div><div><b><span class="when">Modul 2 · NTK-Prozess</span>Restbiomasse wird Verdünner</b><p>Ein katalytisches Verfahren bei niedriger Temperatur wandelt die übrige Biomasse in biogene Verdünner um.</p></div><div><b><span class="when">Modul 3 · PYREG</span>Halme und Schalen werden Energie</b><p>Halme und Schalen werden thermisch verwertet. Dabei entstehen Prozessenergie für die Anlage und Biokohle.</p></div><div><b><span class="when">Modul 4 · CULTAN</span>Biokohle geht zurück in den Boden</b><p>Die Biokohle wird als Depot-Dünger ausgebracht. Sie hält Nährstoffe im Boden, verhindert Nitrateinträge und speichert Kohlenstoff. Nach Angaben der Entwickler wird die Klimabilanz damit netto-negativ.</p></div><div><b><span class="when">Der nächste Schritt</span>Die Anlage in Perg</b><p>In Perg in Österreich plant die GreenPlanet-EnviroTec GmbH eine Anlage für 570.000 Liter Plantanol im Jahr. Die Kleinmengen-Produktion läuft, mehr als die Hälfte der Ernte ist von Landwirten vorgebucht.</p></div></div></div>
+    </section>
+    <section class="sec"><div class="sec-head"><h2 class="h-l rv">Weitere <span class="grad">Vorhaben.</span></h2><a class="more rv" href="#projekte">Alle Projekte</a></div><div class="cards"><article class="card"><span class="tag">Verbunden · Agrar und Mobilität</span><h3>TADUS CORTEX</h3><p>Beide setzen bei der Landwirtschaft an: TADUS CORTEX mit dem Cockpit für den elektrischen Hof, The Green Blueprint mit Kraftstoff vom Acker für die Dieselmaschinen, die heute schon fahren.</p><a class="more" href="#tadus-cortex">Projekt ansehen</a></article><article class="card"><span class="tag">Verbunden · Energie · Technologie</span><h3>TechNovator ULTRA</h3><p>Zwei Wege aus der fossilen Energie: TechNovator überträgt Strom ohne Kabel, The Green Blueprint ersetzt fossilen Diesel ohne Umbau am Motor.</p><a class="more" href="#technovator">Projekt ansehen</a></article><article class="card"><span class="tag">Verbunden · Meeresschutz</span><h3>AYA OCEAN</h3><p>Beide zielen auf messbare Wirkung für das Klima: AYA OCEAN über den Schutz von Meeresökosystemen, The Green Blueprint über Biokohle, die Kohlenstoff im Boden speichert.</p><a class="more" href="#aya-ocean">Projekt ansehen</a></article></div></section>
+  </div>
+  <section class="kontakt" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Kontakt</span>
+      <h2 class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ AYA.BANKING ============ -->
+<main class="view sub" data-view="aya-banking" hidden>
+  <div class="wrap">
+    <section class="p-head">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><a href="#projekte">Projekte</a><span>/</span><span>AYA.BANKING</span></div>
+      <div class="p-intro">
+        <h1 class="rv" style="--d:.06s">AYA.<span class="grad">BANKING</span></h1>
+        <p class="lead rv" style="--d:.12s">Banking für alle Menschen, wie seine Gründer es sich vorstellen: eine Ebene über Partnerbanken, die Konto, digitale Identität und ein NECO-Grundeinkommen in einer einfachen App verbindet. Kostenlos. Einfach. Schnell.</p>
+      </div>
+    </section>
+  </div>
+  <section class="dark film-sec">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="film-grid">
+        <div class="film-copy">
+          <span class="mono rv">Erklärfilm</span>
+          <h2 class="h-l rv" style="--d:.06s">AYA.BANKING in<br><span class="grad">108 Sekunden.</span></h2>
+          <p class="rv" style="--d:.12s">Wie Konto, Identität und Grundeinkommen an einem Ort zusammenkommen.</p>
+        </div>
+        <figure class="film film-live rv" style="--d:.1s"><video data-v45="media/aya-banking-film-de-45.mp4" data-p45="media/aya-banking-film-de-45-poster.jpg" controls preload="metadata" playsinline poster="media/aya-banking-film-de-poster.jpg" aria-label="Erklärfilm über AYA.BANKING"><source src="media/aya-banking-film-de.mp4" type="video/mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Vision</span><h2 class="h-l rv">Ein Konto <span class="grad">für jeden Menschen.</span></h2></div></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>Konto und Wallet</b><p>Ein Konto bei einer Partnerbank, mit sicherer Wallet und Zugang zur globalen Finanzwelt, gedacht ohne Bürokratie, ohne Diskriminierung und ohne hohe Gebühren.</p></div><div class="col rv" style="--d:0.08s"><b>Digitale Identität</b><p>Eine selbstbestimmte Identität, die dem Menschen gehört, mit Login ohne Passwort und prüfbaren Nachweisen.</p></div><div class="col rv" style="--d:0.16s"><b>NECO-Grundeinkommen</b><p>Jeder verifizierte Mensch soll regelmäßig NECO-Token als digitales Grundeinkommen erhalten.</p></div></div>
+    </section>
+  </div>
+  <figure class="p-full has-facts" data-parallax=".1"><img src="img/p-aya-neco.jpg" alt="Zwei überlappende Membranen" style="object-position:64% 50%"><span class="pf-shade" aria-hidden="true"></span><div class="wrap pf-wrap"><div class="pf-grid n4"><div class="pf rv" style="--d:0.00s"><span class="v">1 App</span><span class="k">Konto, Identität, Wallet</span></div><div class="pf rv" style="--d:0.08s"><span class="v">3 Schichten</span><span class="k">Banking, Identität, Vertrauen</span></div><div class="pf rv" style="--d:0.16s"><span class="v">NECO</span><span class="k">Grundeinkommen</span></div><div class="pf rv" style="--d:0.24s"><span class="v">SEPA</span><span class="k">und internationale Zahlungen</span></div></div><p class="pf-note">Konzept</p></div></figure>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Technologie</span><h2 class="h-l rv">Drei Schichten, <span class="grad">eine Plattform.</span></h2></div></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>Banking · Swan</b><p>AYA.BANKING ist keine eigene Bank, sondern eine Ebene über lizenzierten Partnerbanken. Konten, virtuelle IBANs, SEPA- und internationale Überweisungen, Karten und Echtzeit-Zahlungen sind über den Embedded-Banking-Anbieter Swan geplant.</p></div><div class="col rv" style="--d:0.08s"><b>Identität · walt.id</b><p>Selbstbestimmte Identität im Einklang mit der EU Digital Identity Wallet. Prüfbare Nachweise sollen KYC ohne Datensilos ermöglichen, mit Datenschutz von Anfang an.</p></div><div class="col rv" style="--d:0.16s"><b>Vertrauen · IOTA</b><p>Eine gebührenarme Infrastruktur für fälschungssichere Nachweise, Smart Contracts, Micropayments und Tokenisierung, ausgelegt auf Milliarden Nutzer.</p></div></div>
+    </section>
+    <section class="sec"><div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Im Detail</span><h2 class="h-l rv">Das NECO-<span class="grad">Grundeinkommen.</span></h2></div></div><div class="career"><p class="intro-p rv">AYA.BANKING geht von einer Überzeugung aus: Finanzielle Teilhabe ist ein Menschenrecht. Jeder verifizierte Nutzer soll regelmäßig NECO erhalten, und wer zur Gemeinschaft beiträgt, zusätzliche Belohnungen.</p><div class="rows rv"><div><b><span class="when">Verifizierung</span>Nur echte Menschen</b><p>Eine DID-basierte Verifizierung soll Bots und Fake-Accounts fernhalten und persönliche Daten dabei schützen.</p></div><div><b><span class="when">Gemeinschaftsökonomie</span>Ausgegeben, wo Menschen leben</b><p>NECO soll für Zahlungen, lokale Märkte, digitale Dienste, Bildung, Energie und Mobilität nutzbar sein.</p></div><div><b><span class="when">Positiver Beitrag</span>Belohnt wird, wer Gutes tut</b><p>Zusätzliche NECO sind geplant für Lernen, Freiwilligenarbeit, Klimaschutz, Open-Source-Beiträge und soziale Projekte.</p></div><div><b><span class="when">Prinzipien</span>Fair und transparent</b><p>Fair verteilt, transparent und blockchain-basiert, weltweit nutzbar, mit niedrigen Transaktionskosten und Auszahlung direkt in die Wallet.</p></div><div><b><span class="when">Für wen</span>Für alle gedacht</b><p>Menschen ohne Bankzugang, Freelancer und Creator, digitale Nomaden, Familien, Studierende, NGOs, Schwellenländer, Web3-Communities und zukunftsorientierte Unternehmen.</p></div></div></div></section>
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Kernprodukte</span><h2 class="h-l rv">Alles an <span class="grad">einem Ort.</span></h2></div></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>AYA Wallet</b><p>Banking, Krypto, Identität, Nachweise, Grundeinkommen und Kartenverwaltung.</p></div><div class="col rv" style="--d:0.08s"><b>AYA Identity</b><p>Eine globale digitale Identität, Login ohne Passwort, Zertifikate und volle Kontrolle über die eigenen Daten.</p></div><div class="col rv" style="--d:0.16s"><b>AYA Pay</b><p>Sofortzahlungen, internationale Überweisungen, QR-Zahlungen und Zahlungen von Mensch zu Mensch.</p></div><div class="col rv" style="--d:0.24s"><b>AYA Community</b><p>Lokale Ökonomien, Community-Pools, gemeinsame Governance und Belohnungen.</p></div></div>
+    </section>
+    <section class="sec"><div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Langfristige Vision</span><h2 class="h-l rv">Identität, Geld und Vertrauen <span class="grad">in Menschenhand.</span></h2></div></div><div class="career"><p class="intro-p rv">AYA.BANKING will zur digitalen Infrastruktur einer neuen globalen Ökonomie werden: offen, dezentral, fair, inklusiv und nachhaltig. Eine Plattform, auf der Identität, Geld und Vertrauen nicht Konzernen gehören, sondern den Menschen selbst. Mensch zuerst. Technologie danach.</p></div></section>
+    <section class="sec"><div class="sec-head"><h2 class="h-l rv">Weitere <span class="grad">Vorhaben.</span></h2><a class="more rv" href="#projekte">Alle Projekte</a></div><div class="cards"><article class="card"><span class="tag">Verbunden · Gemeingüter</span><h3>NECO</h3><p>NECO ist die Währung hinter dem Grundeinkommen von AYA.BANKING.</p><a class="more" href="#neco">Projekt ansehen</a></article><article class="card"><span class="tag">Verbunden · Digitale Identität</span><h3>AYA.WORLD</h3><p>AYA.WORLD teilt die Idee einer selbstbestimmten digitalen Identität für jeden Menschen.</p><a class="more" href="#aya-world">Projekt ansehen</a></article><article class="card"><span class="tag">Meeresschutz</span><h3>AYA OCEAN</h3><p>Meeresschutz, nachvollziehbar finanziert.</p><a class="more" href="#aya-ocean">Projekt ansehen</a></article></div></section>
+  </div>
+  <section class="kontakt" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Kontakt</span>
+      <h2 class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FUTUREMULTIVERSE ============ -->
+<main class="view sub" data-view="futuremultiverse" hidden>
+  <div class="wrap">
+    <section class="p-head">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><a href="#projekte">Projekte</a><span>/</span><span>FutureMultiverse</span></div>
+      <div class="p-intro">
+        <h1 class="rv" style="--d:.06s">Future<span class="grad">Multiverse</span></h1>
+        <p class="lead rv" style="--d:.12s">FutureMultiverse erkundet, wie Orte, Ausstellungen und Veranstaltungen in begehbaren 3D-Umgebungen zugänglich werden können. Der Vorschlag reicht vom digitalen Ausstellungsbesuch bis zu einem Live-Format, in dem Besucher gemeinsam einen Ort erkunden.</p>
+      </div>
+    </section>
+  </div>
+  <section class="dark film-sec">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="film-grid">
+        <div class="film-copy">
+          <span class="mono rv">Erklärfilm</span>
+          <h2 class="h-l h-fit rv" style="--d:.06s"><span class="fit-line">FutureMultiverse</span><br><span class="grad">in 99 Sekunden.</span></h2>
+          <p class="rv" style="--d:.12s">FutureMultiverse als mehrdimensionale Superapp: ein Future Expo Center für acht Zukunftsbranchen, globale Partnerschaften, eine Beschleunigungsebene sowie Marktplatz und Launchpad für neue Vorhaben.</p>
+        </div>
+        <figure class="film film-live rv" style="--d:.1s"><video data-v45="media/futuremultiverse-film-de-45.mp4" data-p45="media/futuremultiverse-film-de-45-poster.jpg" controls preload="metadata" playsinline poster="media/futuremultiverse-film-de-poster.jpg" aria-label="Erklärfilm FutureMultiverse"><source src="media/futuremultiverse-film-de.mp4" type="video/mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><h2 class="h-l rv">Reale Orte <span class="grad">digital erleben.</span></h2><span class="tag rv">Digitale Räume · Plattformidee</span></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>Der Anwendungsfall</b><p>Eine Ausstellung wird als begehbarer digitaler Raum gedacht, in dem Besucher einander begegnen können.</p></div><div class="col rv" style="--d:0.08s"><b>Was offen ist</b><p>Für eine erste Erprobung fehlen noch ein Ort und ein gemeinsames Besuchsformat.</p></div><div class="col rv" style="--d:0.16s"><b>Im Verbund</b><p>Kann den Vorhaben im AYA-Netzwerk einen begehbaren Raum für Ausstellungen und Live-Formate geben.</p></div></div>
+    </section>
+  </div>
+  <figure class="p-full has-facts" data-parallax=".1"><img src="img/p-futuremultiverse.jpg" alt="Irisierendes Portal mit Blick in eine begehbare Ausstellungshalle" style="object-position:66% 50%"><span class="pf-shade" aria-hidden="true"></span><div class="wrap pf-wrap"><div class="pf-grid n3"><div class="pf rv" style="--d:0.00s"><span class="v">3D</span><span class="k">begehbare Räume</span></div><div class="pf rv" style="--d:0.08s"><span class="v">live</span><span class="k">gemeinsames Besuchsformat</span></div><div class="pf rv" style="--d:0.16s"><span class="v">1 Ort</span><span class="k">für eine erste Erprobung</span></div></div><p class="pf-note">Plattformidee</p></div></figure>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Im Detail</span><h2 class="h-l rv">Orte, die man online <span class="grad">begehen kann.</span></h2></div></div>
+      <div class="career"><p class="intro-p rv">FutureMultiverse.com baut eine offene 3D-Ökonomie: dauerhafte Welten, in denen man Ausstellungen, Showrooms und Live-Events gemeinsam besuchen kann. Hans-Peter Huber ist seit 2020 als Imagineer dabei.</p><div class="rows rv"><div><b><span class="when">Die Idee</span>Von der Website zum Raum</b><p>Statt durch eine Website zu scrollen, gehen Besucher durch einen Raum, begegnen anderen Menschen und sprechen in Echtzeit mit Ausstellern.</p></div><div><b><span class="when">Anwendungen</span>Ausstellungen, Showrooms, Events</b><p>Digitale Zwillinge realer Orte, virtuelle Verkaufsräume für Unternehmen und Formate wie das FUTUREFORUM, in dem neue Energiekonzepte und dezentrale Ökosysteme diskutiert werden.</p></div><div><b><span class="when">Handel</span>Geschäfte in 3D</b><p>Marken und Kreative sollen ihre Produkte in eigenen 3D-Räumen zeigen, verkaufen und Kunden dort empfangen.</p></div><div><b><span class="when">Nächster Schritt</span>Ein erster Ort</b><p>Für einen Test sollen ein erster Ort und ein gemeinsames Live-Format ausgewählt werden.</p></div></div></div>
+    </section>
+    <section class="sec"><div class="sec-head"><h2 class="h-l rv">Weitere <span class="grad">Vorhaben.</span></h2><a class="more rv" href="#projekte">Alle Projekte</a></div><div class="cards"><article class="card"><span class="tag">Energie und Kreislauf</span><h3>THE GREEN BLUEPRINT</h3><p>Kraftstoff aus Pflanzenöl für bestehende Dieselmotoren.</p><a class="more" href="#green-blueprint">Projekt ansehen</a></article><article class="card"><span class="tag">Digitale Identität</span><h3>AYA.WORLD</h3><p>Digitale Identität selbst verwalten.</p><a class="more" href="#aya-world">Projekt ansehen</a></article><article class="card"><span class="tag">Digitale Infrastruktur</span><h3>WODA:ONCE</h3><p>Das Web wird objektorientiert.</p><a class="more" href="#woda-once">Projekt ansehen</a></article></div></section>
+  </div>
+  <section class="kontakt" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Kontakt</span>
+      <h2 class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ AYA.WORLD ============ -->
+<main class="view sub" data-view="aya-world" hidden>
+  <div class="wrap">
+    <section class="p-head">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><a href="#projekte">Projekte</a><span>/</span><span>AYA.WORLD</span></div>
+      <div class="p-intro">
+        <h1 class="rv" style="--d:.06s">AYA<span class="grad">.WORLD</span></h1>
+        <p class="lead rv" style="--d:.12s">AYA.WORLD ist als digitales Gemeingut der Menschheit gedacht. Heute liegen Identität, Geld, Eigentum und Daten in getrennten Systemen. AYA.WORLD soll eine offene Ebene sein, die sie verbindet, ohne sie zu ersetzen, und bei der jeder Mensch die Kontrolle über seine Daten behält.</p>
+      </div>
+    </section>
+  </div>
+  <section class="dark film-sec">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="film-grid">
+        <div class="film-copy">
+          <span class="mono rv">Erklärfilm</span>
+          <h2 class="h-l rv" style="--d:.06s">AYA.WORLD in<br><span class="grad">drei Minuten.</span></h2>
+          <p class="rv" style="--d:.12s">Warum unser Leben auf getrennten Systemen läuft und wie eine offene Ebene sie verbinden könnte: von der AYA Wallet über Geld und Mitbestimmung bis zu digitalen Zwillingen realer Werte.</p>
+        </div>
+        <figure class="film film-live rv" style="--d:.1s"><video data-v45="media/aya-world-film-de-45.mp4" data-p45="media/aya-world-film-de-45-poster.jpg" controls preload="metadata" playsinline poster="media/aya-world-film-de-poster.jpg" aria-label="Erklärfilm AYA.WORLD"><source src="media/aya-world-film-de.mp4" type="video/mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><h2 class="h-l rv">Verbinden, was <span class="grad">schon da ist.</span></h2><span class="tag rv">Digitales Gemeingut · Vision</span></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>AYA Wallet</b><p>Ein digitales Zuhause für Identität, Geld, Werte, Mitgliedschaften und Stimme. Sie liegt in der Hand jedes Einzelnen, die Grundfunktionen sollen kostenlos sein.</p></div><div class="col rv" style="--d:0.08s"><b>Geld, Mitbestimmung, Tokenisierung</b><p>Offene Schnittstellen zwischen Währungen und Konten, Beteiligung vom Verein bis zur Stadt und digitale Zwillinge von Gebäuden, Solarparks und Anteilen.</p></div><div class="col rv" style="--d:0.16s"><b>Offenes Protokoll, gemeinsame Union</b><p>Offene Standards ohne Abhängigkeit von einer einzelnen Blockchain, Bank oder Firma, getragen von der gemeinnützigen AYA Union.</p></div></div>
+    </section>
+  </div>
+  <figure class="p-full has-facts" data-parallax=".1"><img src="img/p-aya-world.jpg" alt="Transparente Membran mit Perlmuttkern und kleinem Sichtfenster" style="object-position:68% 50%"><span class="pf-shade" aria-hidden="true"></span><div class="wrap pf-wrap"><div class="pf-grid n4"><div class="pf rv" style="--d:0.00s"><span class="v">1 Wallet</span><span class="k">für Identität, Geld und Rechte</span></div><div class="pf rv" style="--d:0.08s"><span class="v">offen</span><span class="k">Protokoll ohne einzelnen Eigentümer</span></div><div class="pf rv" style="--d:0.16s"><span class="v">gemeinnützig</span><span class="k">AYA Union als Trägerin</span></div><div class="pf rv" style="--d:0.24s"><span class="v">Schritt für Schritt</span><span class="k">Organisationen docken an</span></div></div><p class="pf-note">Vision und Konzept</p></div></figure>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Im Detail</span><h2 class="h-l rv">Ein digitales Zuhause <span class="grad">für jeden Menschen.</span></h2></div></div>
+      <div class="career"><p class="intro-p rv">AYA.WORLD ist die Vision einer gemeinsamen digitalen Infrastruktur, getragen von einer gemeinnützigen Union statt von einem einzelnen Unternehmen. Sie soll Schritt für Schritt wachsen, und jede Organisation behält ihre eigenen Regeln.</p><div class="rows rv"><div><b><span class="when">Die Ausgangslage</span>Getrennte Systeme</b><p>Staaten verwalten Identitäten, Banken das Geld, Unternehmen das Eigentum und Plattformen die Daten. Für jeden Einzelnen heißt das: mehr Konten, Verträge, Passwörter und Abhängigkeit.</p></div><div><b><span class="when">AYA Wallet</span>Alles an einem Ort</b><p>Identität, Geld, Werte, Mitgliedschaften, Rechte und Stimme liegen in der Hand der Person. Daten werden nicht verkauft, die Grundfunktionen sollen kostenlos und freiwillig sein.</p></div><div><b><span class="when">AYA Money</span>Nebeneinander statt gegeneinander</b><p>Offene Schnittstellen verbinden Währungen, Bankkonten und regulierte digitale Werte, damit verschiedene Systeme zusammenarbeiten, ohne bestehendes Geld zu ersetzen.</p></div><div><b><span class="when">AYA Democracy</span>Mitbestimmung im Alltag</b><p>Abstimmungen im Verein, in der Genossenschaft oder in der Stadt, jeweils nach eigenen Regeln. Wo eine Wahl geheim sein muss, bleibt sie geheim. Verbindliche öffentliche Wahlen bräuchten eine eigene Rechtsgrundlage.</p></div><div><b><span class="when">AYA Tokenization</span>Digitale Zwillinge realer Dinge</b><p>Gebäude, Solarparks, Anteile, Mitgliedschaften und Verträge. Eine Energiegenossenschaft könnte Mitglieder, Anteile, Strom, Ausschüttungen und Abstimmungen in einem gemeinsamen System führen.</p></div><div><b><span class="when">Protokoll und Union</span>Gehört niemandem allein</b><p>Offene Standards ohne Abhängigkeit von einer einzelnen Blockchain, Bank, Regierung oder Techfirma, gesteuert von der gemeinnützigen AYA Union.</p></div></div></div>
+    </section>
+    <section class="sec"><div class="sec-head"><h2 class="h-l rv">Weitere <span class="grad">Vorhaben.</span></h2><a class="more rv" href="#projekte">Alle Projekte</a></div><div class="cards"><article class="card"><span class="tag">Verbunden · Banking</span><h3>AYA.BANKING</h3><p>AYA.BANKING teilt die Idee einer selbstbestimmten Identität und ergänzt Konto und Grundeinkommen.</p><a class="more" href="#aya-banking">Projekt ansehen</a></article><article class="card"><span class="tag">Verbunden · Digitale Infrastruktur</span><h3>WODA:ONCE</h3><p>WODA:ONCE verknüpft die Identitäten aus AYA.WORLD mit Projektdaten und Nachweisen.</p><a class="more" href="#woda-once">Projekt ansehen</a></article><article class="card"><span class="tag">Digitale Räume</span><h3>FutureMultiverse</h3><p>Reale Orte digital erleben.</p><a class="more" href="#futuremultiverse">Projekt ansehen</a></article></div></section>
+  </div>
+  <section class="kontakt" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Kontakt</span>
+      <h2 class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ WODA:ONCE ============ -->
+<main class="view sub" data-view="woda-once" hidden>
+  <div class="wrap">
+    <section class="p-head">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><a href="#projekte">Projekte</a><span>/</span><span>WODA:ONCE</span></div>
+      <div class="p-intro">
+        <h1 class="rv woda-h1" style="--d:.06s"><img src="img/woda-once-logo-v4.svg" alt="WODA:ONCE" width="8602" height="1001"></h1>
+        <p class="lead rv" style="--d:.12s">WODA:ONCE ist ein offenes Betriebssystem für Web 4.0. Jedes reale Ding bekommt einen digitalen Zwilling: ein WebObject, das einer identifizierten Person gehört, seinen eigenen Nachweis mitbringt und frei zwischen Apps, Geräten und Anbietern wandert.</p>
+      </div>
+    </section>
+  </div>
+  <section class="dark film-sec">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="film-grid">
+        <div class="film-copy">
+          <span class="mono rv">Erklärfilm</span>
+          <h2 class="h-l rv" style="--d:.06s">WODA:ONCE in<br><span class="grad">94 Sekunden.</span></h2>
+          <p class="rv" style="--d:.12s">Warum das Web der größte Softwaremarkt der Welt ohne Betriebssystem ist und wie digitale Zwillinge, ein offener Kern und prüfbare Identität das ändern könnten.</p>
+        </div>
+        <figure class="film film-live rv" style="--d:.1s"><video data-v45="media/woda-once-film-de-45.mp4" data-p45="media/woda-once-film-de-45-poster.jpg" controls preload="metadata" playsinline poster="media/woda-once-film-de-poster.jpg" aria-label="Erklärfilm WODA:ONCE"><source src="media/woda-once-film-de.mp4" type="video/mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><h2 class="h-l rv">Das Web wird <span class="grad">objektorientiert.</span></h2><span class="tag rv">Digitale Infrastruktur · Open Source</span></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>WebObjects</b><p>Digitale Zwillinge realer Dinge, die einer Person gehören und sich per Drag-and-drop zwischen Websites und Geräten verschieben lassen.</p></div><div class="col rv" style="--d:0.08s"><b>ONCE-Kern</b><p>Eine verteilte Laufzeitumgebung, die versionierte Komponenten bei Bedarf lädt. Die Identität kommt von DAL, Nachweise sind auf IOTA verankert.</p></div><div class="col rv" style="--d:0.16s"><b>Regeln als Live-Daten</b><p>Aufsichtsbehörden abonnieren den Zwilling, statt PDFs zu lesen, von der MiCA-Compliance bis zur Gemeinwohl-Bilanz.</p></div></div>
+    </section>
+  </div>
+  <figure class="p-full has-facts" data-parallax=".1"><img src="img/p-woda-once.jpg" alt="Mehrere Blasenstränge treffen an einem Knoten zusammen" style="object-position:56% 50%"><span class="pf-shade" aria-hidden="true"></span><div class="wrap pf-wrap"><div class="pf-grid n4"><div class="pf rv" style="--d:0.00s"><span class="v">Open Source</span><span class="k">Kern unter Apache 2.0</span></div><div class="pf rv" style="--d:0.08s"><span class="v">6</span><span class="k">Bausteine, vom Kern bis zur Identität</span></div><div class="pf rv" style="--d:0.16s"><span class="v">IOTA</span><span class="k">Anker für prüfbare Nachweise</span></div><div class="pf rv" style="--d:0.24s"><span class="v">Web 4.0</span><span class="k">Referenzimplementierung</span></div></div><p class="pf-note">Nach Angaben der Entwickler</p></div></figure>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Im Detail</span><h2 class="h-l rv">Einmal schreiben, <span class="grad">überall einsetzen.</span></h2></div></div>
+      <div class="career"><p class="intro-p rv">WODA:ONCE kommt von der Cerulean Circle GmbH, wo Hans-Peter Huber als Imagineer arbeitet. WODA steht für „write once, deploy anywhere“, ONCE für den Kern darunter. Zusammen bilden sie, was die Entwickler die Referenzimplementierung von Web 4.0 nennen.</p><div class="rows rv"><div><b><span class="when">Die Ausgangslage</span>Dreißig Jahre Flickwerk</b><p>Passwörter, PDFs, Datensilos und Herstellerabhängigkeit. Plattformen besitzen, was Nutzer erschaffen, und Compliance wird noch immer als Papierkram erledigt.</p></div><div><b><span class="when">Bausteine</span>Sechs Grundelemente</b><p>ONCE (Kern), WODA (Apps aus Komponenten), EAMD.ucp (Komponenten-Repository), Thinglish (ein gemeinsames Vokabular für Dinge), Twins (digitale Zwillinge) und DAL (selbstbestimmte Identität).</p></div><div><b><span class="when">Anwendungen</span>Compliance OS und mehr</b><p>Compliance OS bildet EU-Regeln wie MiCA, DORA und eIDAS 2.0 als Zwillinge ab. Gemeinwohl-Bilanz OS tut dasselbe für die Gemeinwohl-Bilanz. IOTA CREATE ist ein visueller Baukasten für Identitäts- und Wallet-Komponenten.</p></div><div><b><span class="when">KI</span>Objekte statt Vermutungen</b><p>KI-Agenten arbeiten mit prüfbaren Objekten statt mit Vermutungen, und jede Änderung landet in einer lückenlosen Prüfspur.</p></div><div><b><span class="when">Geschäftsmodell</span>Offener Kern, bezahlte Dienste</b><p>Das Protokoll ist kostenlos. Erlöse sollen aus Hosting in der WODA Cloud, Zertifizierung und Audits, einem Marktplatz für Komponenten, Lizenzen und Support kommen.</p></div><div><b><span class="when">Im Verbund</span>Das technische Rückgrat</b><p>WODA:ONCE verknüpft Identitäten aus AYA.WORLD mit Projektdaten und macht Nachweise für AYA OCEAN und NECO prüfbar.</p></div></div></div>
+    </section>
+    <section class="sec"><div class="sec-head"><h2 class="h-l rv">Weitere <span class="grad">Vorhaben.</span></h2><a class="more rv" href="#projekte">Alle Projekte</a></div><div class="cards"><article class="card"><span class="tag">Verbunden · Digitale Identität</span><h3>AYA.WORLD</h3><p>WODA:ONCE verknüpft die Identitäten aus AYA.WORLD mit Projektdaten und Nachweisen.</p><a class="more" href="#aya-world">Projekt ansehen</a></article><article class="card"><span class="tag">Verbunden · Meeresschutz</span><h3>AYA OCEAN</h3><p>WODA:ONCE soll Messdaten von AYA OCEAN eindeutig ihrer Quelle zuordnen und so prüfbar machen.</p><a class="more" href="#aya-ocean">Projekt ansehen</a></article><article class="card"><span class="tag">Verbunden · Gemeingüter</span><h3>NECO</h3><p>Ein Projekt gilt für NECO erst dann als geprüft, wenn WODA:ONCE die Nachweise dafür liefert.</p><a class="more" href="#neco">Projekt ansehen</a></article></div></section>
+  </div>
+  <section class="kontakt" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Kontakt</span>
+      <h2 class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ AYA OCEAN ============ -->
+<main class="view sub" data-view="aya-ocean" hidden>
+  <div class="wrap">
+    <section class="p-head">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><a href="#projekte">Projekte</a><span>/</span><span>AYA OCEAN</span></div>
+      <div class="p-intro">
+        <h1 class="rv" style="--d:.06s">AYA <span class="grad">OCEAN</span></h1>
+        <p class="lead rv" style="--d:.12s">AYA OCEAN ist eine Blue-Commons-Initiative. Das Meer liefert jeden zweiten Atemzug und ernährt drei Milliarden Menschen, taucht aber in keiner Bilanz auf. AYA OCEAN soll ihm einen Platz in der Alltagswirtschaft geben, damit ganz normale Zahlungen zu seiner Erholung beitragen.</p>
+      </div>
+    </section>
+  </div>
+  <section class="dark film-sec">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="film-grid">
+        <div class="film-copy">
+          <span class="mono rv">Erklärfilm</span>
+          <h2 class="h-l rv" style="--d:.06s">AYA OCEAN in<br><span class="grad">zwei Minuten.</span></h2>
+          <p class="rv" style="--d:.12s">Wie ein kleiner Anteil alltäglicher Zahlungen in einen Meeres-Pool fließen könnte und was das Geld bewirken soll: Seegras pflanzen, Meeresgebiete schützen, faire Fischerei stärken und die Wasserqualität offen messen.</p>
+        </div>
+        <figure class="film film-live rv" style="--d:.1s"><video data-v45="media/aya-ocean-film-de-45.mp4" data-p45="media/aya-ocean-film-de-45-poster.jpg" controls preload="metadata" playsinline poster="media/aya-ocean-film-de-poster.jpg" aria-label="Erklärfilm AYA OCEAN"><source src="media/aya-ocean-film-de.mp4" type="video/mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><h2 class="h-l rv">Dem Meer <span class="grad">etwas zurückgeben.</span></h2><span class="tag rv">Meeresschutz · Konzept und Pilot</span></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>Der Pool</b><p>Ein kleiner Anteil aus Zahlungen in Partner-Gemeinschaften wie SanusLife und geprüfte Wirkungseinheiten, die Unternehmen kaufen, sollen den Meeresschutz finanzieren.</p></div><div class="col rv" style="--d:0.08s"><b>Was er finanziert</b><p>Seegras pflanzen, Meeresgebiete schützen, Fischer stärken, die mit dem Meer arbeiten, und offene Sensordaten zu Temperatur, Säuregehalt und Mikroplastik.</p></div><div class="col rv" style="--d:0.16s"><b>Geprüft und gemeinsam</b><p>Es zählt nur gemessene, bestätigte Verbesserung, erfasst im Planedo-Register. Über die Mittel entscheidet die Gemeinschaft in einer Blue DAO.</p></div></div>
+    </section>
+  </div>
+  <figure class="p-full has-facts" data-parallax=".1"><img src="img/p-aya-ocean.jpg" alt="Seegras unter Wasser mit kleinen Luftblasen und irisierendem Bogen" style="object-position:62% 50%"><span class="pf-shade" aria-hidden="true"></span><div class="wrap pf-wrap"><div class="pf-grid n4"><div class="pf rv" style="--d:0.00s"><span class="v">4 Hebel</span><span class="k">Seegras, Schutz, Fischerei, Daten</span></div><div class="pf rv" style="--d:0.08s"><span class="v">geprüft</span><span class="k">Wirkung im Planedo-Register</span></div><div class="pf rv" style="--d:0.16s"><span class="v">Blue DAO</span><span class="k">die Gemeinschaft entscheidet</span></div><div class="pf rv" style="--d:0.24s"><span class="v">Starnberger See</span><span class="k">Messlabor in Bayern</span></div></div><p class="pf-note">Konzept, Pilot in Planung</p></div></figure>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Im Detail</span><h2 class="h-l rv">Von der Bilanz <span class="grad">bis zum Meeresgrund.</span></h2></div></div>
+      <div class="career"><p class="intro-p rv">AYA OCEAN ist eine Blue-Commons-Initiative mit den Partnern SanusLife und Planedo. Das Konzeptpapier (Version 1.0, Mai 2025) beschreibt, wie alltägliches Wirtschaften die Erholung von Meeresökosystemen finanzieren könnte, nachprüfbar und gemeinschaftlich gesteuert.</p><div class="rows rv"><div><b><span class="when">Die Ausgangslage</span>Das Meer steht in keiner Bilanz</b><p>Das Meer bedeckt 71 Prozent des Planeten, liefert die Hälfte unseres Sauerstoffs und ernährt drei Milliarden Menschen. Trotzdem verschwinden Seegraswiesen, die Kinderstuben der Fische und wichtige CO₂-Speicher.</p></div><div><b><span class="when">Der Pool</span>Finanziert durch Alltagszahlungen</b><p>Ein kleiner Anteil aus Zahlungen in der SanusLife-Gemeinschaft soll in einen Meeres-Pool fließen. Unternehmen tragen bei, indem sie geprüfte Wirkungseinheiten kaufen.</p></div><div><b><span class="when">Mittelverwendung</span>Vier Hebel</b><p>Seegras neu pflanzen, Meeresgebiete schützen, Fischer stärken, die mit dem Meer arbeiten, und die Wasserqualität mit offenen Sensordaten messen.</p></div><div><b><span class="when">Prüfung</span>Es zählt nur echte Wirkung</b><p>Verbesserungen werden gemessen und bestätigt, bevor sie im Planedo-Register zu Wirkungseinheiten werden. WODA:ONCE kann jeden Nachweis bis zur Quelle zurückverfolgen.</p></div><div><b><span class="when">Steuerung</span>Blue DAO</b><p>Die Gemeinschaft entscheidet gemeinsam, wofür die Mittel des Pools eingesetzt werden.</p></div><div><b><span class="when">Pilot</span>Messlabor am Starnberger See</b><p>Sensoren am Starnberger See in Bayern sind der Anfang. Von dort soll das Modell bis zu den Meeren der Welt wachsen.</p></div></div></div>
+    </section>
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Natur in der Bilanz · Vision</span><h2 class="h-l rv">Wer verschmutzt, <span class="grad">zahlt die Reparatur.</span></h2></div></div>
+      <div class="career"><p class="intro-p rv">Die Meere nehmen jedes Jahr rund ein Viertel des CO₂ auf, das Menschen ausstoßen. Ein Prototyp der AYA Wallet macht diese Leistung sichtbar: Bewertet zum CO₂-Preis des EU-Emissionshandels ergibt sie rechnerisch rund eine Billion Euro im Jahr. Daraus entsteht die Idee eines Kreislaufs, in dem Verschmutzung bezahlt und Natur repariert wird.</p><div class="rows rv"><div><b><span class="when">Ozean-Bilanz</span>Gemessen aus dem All</b><p>Satellitendaten des europäischen Copernicus-Programms und Messnetze wie ARGO zeigen, wie viel CO₂ die fünf großen Ozeanbecken aufnehmen. Daraus entsteht ein Naturkapital-Index. Er ist ein Referenzwert und kein handelbares Zertifikat, denn was das Meer ohnehin leistet, darf niemand als Ausgleich verkaufen.</p></div><div><b><span class="when">Verursacherprinzip</span>Jede Tonne hat einen Preis</b><p>Über digitale Produktpässe wie den SHIFT DPP und Lieferkettendaten sollen Unternehmen ihre Emissionen und ihren Materialverbrauch erfassen. Für jede Tonne CO₂ fällt eine Regenerationsabgabe an, zunächst freiwillig als ESG- oder Net-Zero-Beitrag.</p></div><div><b><span class="when">AYA Earth Rebuild Fund</span>Geld, das Natur repariert</b><p>Die Abgaben fließen vollständig in einen Wiederaufbaufonds. Geplant sind 70 Prozent für Renaturierung an Land und im Meer, 20 Prozent für Kreislaufwirtschaft und reparierbare Technik und 10 Prozent als NECO für Menschen, die selbst mit anpacken.</p></div><div><b><span class="when">Wirkung zuerst</span>Auszahlung in Etappen</b><p>Projekte erhalten ihr Geld Schritt für Schritt. Die nächste Tranche wird erst frei, wenn Satellitenbilder bestätigen, dass Seegras, Wald oder Feuchtgebiet tatsächlich wachsen.</p></div><div><b><span class="when">Echte Projekte</span>Zusätzliche, geprüfte Wirkung</b><p>Seegraswiesen, Mangroven, Kelpwälder, Schutzgebiete und das Bergen von Plastik schaffen neue, messbare Wirkung. Unternehmen sollen sie über die AYA Earth Exchange erwerben können. Die Euro stärken zugleich die Reserve hinter NECO.</p></div><div><b><span class="when">Europa</span>Partner gesucht</b><p>Angestrebt ist eine Anbindung an Programme der ESA wie Φ-lab und InCubed und an die EU-Mission „Restore our Ocean and Waters“. Eine Zusage gibt es noch nicht. Bis dahin arbeitet AYA mit offenen Copernicus-Daten.</p></div></div></div>
+    </section>
+    <section class="sec"><div class="sec-head"><h2 class="h-l rv">Weitere <span class="grad">Vorhaben.</span></h2><a class="more rv" href="#projekte">Alle Projekte</a></div><div class="cards"><article class="card"><span class="tag">Verbunden · Digitale Infrastruktur</span><h3>WODA:ONCE</h3><p>WODA:ONCE soll Messdaten von AYA OCEAN eindeutig ihrer Quelle zuordnen und so prüfbar machen.</p><a class="more" href="#woda-once">Projekt ansehen</a></article><article class="card"><span class="tag">Verbunden · Gemeingüter</span><h3>NECO</h3><p>Wie AYA OCEAN soll NECO Menschen und Planet etwas zurückgeben. Ein Teil seiner Erträge ist für den Klimaschutz gedacht.</p><a class="more" href="#neco">Projekt ansehen</a></article><article class="card"><span class="tag">Banking und Grundeinkommen</span><h3>AYA.BANKING</h3><p>Banking für alle Menschen.</p><a class="more" href="#aya-banking">Projekt ansehen</a></article></div></section>
+  </div>
+  <section class="kontakt" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Kontakt</span>
+      <h2 class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ NECO ============ -->
+<main class="view sub" data-view="neco" hidden>
+  <div class="wrap">
+    <section class="p-head">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><a href="#projekte">Projekte</a><span>/</span><span>NECO</span></div>
+      <div class="p-intro">
+        <h1 class="rv" style="--d:.06s"><span class="grad">NECO</span></h1>
+        <p class="lead rv" style="--d:.12s">NECO ist als Kryptowährung für das Gemeinwohl gedacht. Das meiste Geld entsteht heute als Schuld und landet bei wenigen. NECO soll umgekehrt funktionieren: positives Geld ohne Zinsen, gedeckt durch eine Reserve, dessen Erträge zu den Menschen und zum Planeten zurückfließen.</p>
+      </div>
+    </section>
+  </div>
+  <section class="dark film-sec">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="film-grid">
+        <div class="film-copy">
+          <span class="mono rv">Erklärfilm</span>
+          <h2 class="h-l rv" style="--d:.06s">NECO in<br><span class="grad">96 Sekunden.</span></h2>
+          <p class="rv" style="--d:.12s">Warum Geld meist nur in eine Richtung fließt und wie NECO das umkehren soll: eine Währung mit Reserve, drei Ströme für Menschen, Planet und Stabilität, Mitbestimmung ohne Vorstandsetage und ein erster Start in der Region um Münsing.</p>
+        </div>
+        <figure class="film film-live rv" style="--d:.1s"><video data-v45="media/neco-film-de-45.mp4" data-p45="media/neco-film-de-45-poster.jpg" controls preload="metadata" playsinline poster="media/neco-film-de-poster.jpg" aria-label="Erklärfilm NECO"><source src="media/neco-film-de.mp4" type="video/mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><h2 class="h-l rv">Geld, das Menschen <span class="grad">und dem Planeten dient.</span></h2><span class="tag rv">Gemeingüter · Währungskonzept</span></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>Positives Geld</b><p>Ohne Zinsen, gedeckt durch eine Reserve und gemeinsam von allen Nutzern gesteuert. Das System soll Bankrott und Bank-Runs standhalten.</p></div><div class="col rv" style="--d:0.08s"><b>Drei Ströme</b><p>Was NECO erwirtschaftet, soll ein Grundeinkommen für Menschen, Klimaschutz und die Stärke der Währung selbst finanzieren.</p></div><div class="col rv" style="--d:0.16s"><b>Gemeinsam gesteuert</b><p>Keine Vorstandsetage: Die Neocracy führt NECO, über Collexa können alle Beteiligten mitentscheiden. Die Basis ist Stackchain, ausgelegt auf Klimaneutralität.</p></div></div>
+    </section>
+  </div>
+  <figure class="p-full has-facts" data-parallax=".1"><img src="img/p-neco.jpg" alt="Mehrere Zuflüsse speisen ein gemeinsames Becken" style="object-position:56% 50%"><span class="pf-shade" aria-hidden="true"></span><div class="wrap pf-wrap"><div class="pf-grid n4"><div class="pf rv" style="--d:0.00s"><span class="v">0 %</span><span class="k">Zinsen</span></div><div class="pf rv" style="--d:0.08s"><span class="v">1 Reserve</span><span class="k">deckt die Währung</span></div><div class="pf rv" style="--d:0.16s"><span class="v">3 Ströme</span><span class="k">Menschen, Planet, Stabilität</span></div><div class="pf rv" style="--d:0.24s"><span class="v">Neocracy</span><span class="k">gemeinsame Steuerung</span></div></div><p class="pf-note">Währungskonzept</p></div></figure>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Im Detail</span><h2 class="h-l rv">Wie NECO <span class="grad">funktionieren soll.</span></h2></div></div>
+      <div class="career"><p class="intro-p rv">NECO kommt von Neco Finance aus Irschenberg in Bayern, gegründet von Florian Goette. Hans-Peter Huber ist seit 2017 Präsident und Miterfinder. Das Konzept beschreibt eine öko-soziale Währung, die Menschen und Planet in den Mittelpunkt stellt.</p><div class="rows rv"><div><b><span class="when">Die Ausgangslage</span>Geld fließt in eine Richtung</b><p>Das meiste Geld entsteht als Schuld. Es verlangt Zinsen und Wachstum und landet bei wenigen, während Milliarden Menschen von sehr wenig leben und der Planet die Rechnung zahlt.</p></div><div><b><span class="when">Positives Geld</span>Ohne Zinsen</b><p>NECO entsteht nicht als Schuld. Sein Wert ist durch eine Reserve gedeckt und wird gemeinsam von allen Nutzern gesteuert. Das System soll Bankrott und Bank-Runs standhalten.</p></div><div><b><span class="when">Drei Budgets</span>Menschen, Planet, Währung</b><p>Die Erträge teilen sich auf ein Grundeinkommen, Klimaschutz durch Aufforstung und die Stabilität der Währung auf. Über die Aufteilung sollen die Mitglieder jedes Quartal abstimmen.</p></div><div><b><span class="when">Steuerung</span>Neocracy und Collexa</b><p>Es gibt keinen Vorstand. Die Neocracy, eine dezentrale, kollektive Organisation, führt NECO, und Collexa ermöglicht gemeinsame Entscheidungen aller Beteiligten.</p></div><div><b><span class="when">Technik</span>Stackchain</b><p>Ein verteiltes Register, gebaut für Tempo, Effizienz und Datenschutz und ausgelegt auf Klimaneutralität.</p></div><div><b><span class="when">Stand</span>Konzept von Neco Finance</b><p>Die Beschreibungen stammen vom Projekt selbst. Reserven, Start des Tokens und regulatorischer Status sind noch zu bestätigen.</p></div></div></div>
+    </section>
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Identität · Zugang</span><h2 class="h-l rv">Ein Mensch, <span class="grad">ein Anteil.</span></h2></div><a class="more rv" href="https://neco.web.app/" target="_blank" rel="noopener">neco.web.app</a></div>
+      <div class="cols"><div class="col rv" style="--d:0.00s"><b>42 NECO am Tag</b><p>Geplant: Jeder verifizierte Mensch erhält eine Grundzuteilung von 42 NECO pro Tag. Ein erster Baustein für ein Grundeinkommen, das nicht an einem Job hängt.</p></div><div class="col rv" style="--d:0.06s"><b>AYA World Passport</b><p>Der Zugang läuft über eine selbstbestimmte digitale Identität, ausgestellt von der AYA UNION, auf Basis der W3C-Standards für dezentrale Identifikatoren und überprüfbare Nachweise. Die Schlüssel bleiben auf dem eigenen Gerät.</p></div><div class="col rv" style="--d:0.12s"><b>Echt und nur einmal</b><p>Eine Lebenderkennung von BioID stellt sicher, dass sich ein echter Mensch anmeldet, und zwar nur einmal. Laut NECO werden dabei keine Fotos gespeichert.</p></div><div class="col rv" style="--d:0.18s"><b>Offen für alle</b><p>Kein Bankkonto nötig: NECO läuft im Smartphone-Browser, ohne Transaktionsgebühren und gehostet in einer EU-Cloud in Frankfurt. Das ist wichtig für die mehr als 1,4 Milliarden Menschen weltweit, die kein Bankkonto haben.</p></div></div>
+    </section>
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Euro-Deckung · Architekturentwurf</span><h2 class="h-l rv">Eins zu eins <span class="grad">zum Euro.</span></h2></div></div>
+      <div class="career"><p class="intro-p rv">Damit ein NECO im Alltag so viel wert ist wie ein Euro, braucht es mehr als ein Bankkonto. Denn die tägliche Grundzuteilung entsteht, ohne dass vorher Euro eingezahlt werden. Vorgesehen ist deshalb ein gestuftes Modell aus Reserve, regionaler Wirtschaft und einem öffentlich prüfbaren Register.</p><div class="rows rv"><div><b><span class="when">Zwei Kreisläufe</span>Grundzuteilung und gedeckte NECO</b><p>Die täglichen 42 NECO sind im NECO-Wirtschaftsraum eins zu eins wie Euro nutzbar, lassen sich aber nicht sofort in Euro auszahlen. Daneben gibt es gedeckte NECO (eNECO), die vollständig durch Euro hinterlegt sind und jederzeit zurückgetauscht werden können.</p></div><div><b><span class="when">Volle Reserve</span>Jeder eingezahlte Euro liegt bereit</b><p>Wer Euro einzahlt, erhält gedeckte NECO. Das Geld liegt bei einer europäischen Partnerbank oder einem E-Geld-Institut, angelehnt an die Regeln für E-Geld-Token nach der EU-Verordnung MiCA.</p></div><div><b><span class="when">Region</span>Händler machen den Wert</b><p>Cafés, Höfe, Handwerk und Energieversorger sollen NECO eins zu eins annehmen und im eigenen Netzwerk weitergeben. Ein Ausgleichspool, gespeist aus Beiträgen der Betriebe statt aus Gebühren für Kunden, tauscht NECO zurück, wenn ein Betrieb Euro braucht, etwa für Steuern.</p></div><div><b><span class="when">Wachsende Deckung</span>Aus Grundzuteilung wird Euro-Anker</b><p>Sobald NECO in der realen Wirtschaft umgesetzt oder durch Euro und reale Werte besichert sind, wird der direkte Rücktausch freigeschaltet. Erträge aus Lizenzen, Diensten und Ökosystem-Leistungen sollen die Reserve laufend stärken.</p></div><div><b><span class="when">Prüfbar</span>Reserve und Umlauf öffentlich</b><p>Ein Register auf IOTA soll für alle sichtbar machen, wie viele gedeckte NECO im Umlauf sind und wie viel Euro dahinterstehen. Neue gedeckte NECO entstehen nur mit nachgewiesenem Zahlungseingang. Fehlt auch nur ein Cent, stoppt die Ausgabe automatisch.</p></div><div><b><span class="when">Bausteine</span>Identität, Bank, Register</b><p>Die Identität prüft BioID per Lebenderkennung, verknüpft mit dem AYA World Passport. Euro-Zahlungen sollen per Open Banking über einen BaFin-regulierten Dienstleister wie BANKSapi laufen. Für Nutzer und Händler sollen keine Gebühren anfallen.</p></div><div><b><span class="when">Stand</span>Entwurf, noch zu prüfen</b><p>Die Architektur ist ein Entwurf. Partnerbank, rechtliche Einordnung nach MiCA und die Zusammenarbeit mit den genannten Dienstleistern sind noch nicht bestätigt.</p></div></div></div>
+    </section>
+    <section class="sec"><div class="sec-head"><h2 class="h-l rv">Weitere <span class="grad">Vorhaben.</span></h2><a class="more rv" href="#projekte">Alle Projekte</a></div><div class="cards"><article class="card"><span class="tag">Verbunden · Digitale Infrastruktur</span><h3>WODA:ONCE</h3><p>Ein Projekt gilt für NECO erst dann als geprüft, wenn WODA:ONCE die Nachweise dafür liefert.</p><a class="more" href="#woda-once">Projekt ansehen</a></article><article class="card"><span class="tag">Verbunden · Meeresschutz</span><h3>AYA OCEAN</h3><p>AYA OCEAN überträgt dieselbe Idee aufs Meer: Alltagszahlungen, die helfen, Seegras und Meeresgebiete wiederherzustellen.</p><a class="more" href="#aya-ocean">Projekt ansehen</a></article><article class="card"><span class="tag">Verbunden · Banking</span><h3>AYA.BANKING</h3><p>AYA.BANKING soll NECO als Grundeinkommen an jeden verifizierten Menschen auszahlen.</p><a class="more" href="#aya-banking">Projekt ansehen</a></article></div></section>
+  </div>
+  <section class="kontakt" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Kontakt</span>
+      <h2 class="k-title rv" style="--d:.08s">Sprechen wir<br>darüber.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-visual" data-parallax=".06" aria-hidden="true"><img src="img/f-seifenfilm-petrol.jpg" alt="" style="object-position:72% 55%"></div><div class="foot-shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#start" aria-label="AYA, zur Startseite"><svg class="logo" viewBox="0 0 764 230" aria-hidden="true"><use href="#aya"/></svg></a>
+        <span class="fit fb-tag" lang="en">Connecting. Together.</span>
+      </div>
+      <ul class="foot-list" aria-label="Seiten">
+        <li><a href="#projekte">Projekte</a></li>
+        <li><a href="#ansatz">Ansatz</a></li>
+        <li><a href="#hans-peter-huber">Hans-Peter Huber</a></li>
+        <li><a href="#invest">Beteiligen</a></li>
+        <li><a href="#kontakt">Gespräch vereinbaren</a></li>
+      </ul>
+      <ul class="foot-list" aria-label="Kontakt und Rechtliches">
+        <li><span>E-Mail folgt</span></li>
+        <li><span>Telefon folgt</span></li>
+        <li><a href="#start">Impressum</a></li>
+        <li><a href="#start">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-copy"><div class="wrap">AYA · Impulsgeber Hans-Peter Huber · 2026</div></div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;var LANG='de';
+
+  root.lang=LANG;
+  document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();var h=a.getAttribute('href');if(h==='index.html'&&location.protocol!=='file:')h='./';location.href=h+(location.hash||'');});});
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function oldHash(){if(location.hash==='#heaven-one')history.replaceState(null,'','#green-blueprint');}oldHash();window.addEventListener('hashchange',oldHash);
+  var names=['wand','vorhaben','partner','projekte','ansatz','hans-peter-huber','kontakt','invest','technovator','tadus-cortex','green-blueprint','aya-banking','futuremultiverse','aya-world','woda-once','aya-ocean','neco'];
+  var navMap={technovator:'projekte','tadus-cortex':'projekte','green-blueprint':'projekte','aya-banking':'projekte','futuremultiverse':'projekte','aya-world':'projekte','woda-once':'projekte','aya-ocean':'projekte','neco':'projekte'};
+  var views=document.querySelectorAll('.view');
+  var io=null;
+  if(!reduce)root.classList.add('load');
+
+  var q=document.getElementById('quote');
+  if(q){q.innerHTML=q.innerHTML.split(/<br\s*\/?>/i).map(function(l){return l.trim().split(/\s+/).map(function(w){return '<span class="w">'+w+'</span>'}).join(' ')}).join('<br>');}
+  var qWords=q?q.querySelectorAll('.w'):[];
+
+  function arm(scope){
+    if(reduce||!('IntersectionObserver' in window))return;
+    root.classList.add('anim');
+    if(io)io.disconnect();
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}})},{rootMargin:'0px 0px -6% 0px',threshold:0.06});
+    var vh=innerHeight;
+    scope.querySelectorAll('.rv').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top>vh*0.94){el.classList.add('pre');io.observe(el);} else el.classList.remove('pre');
+    });
+  }
+  function show(){
+    var h=(location.hash||'').slice(1);
+    var target=names.indexOf(h)>=0?h:'start';
+    views.forEach(function(v){v.hidden=v.dataset.view!==target;});
+    document.querySelectorAll('.view[hidden] video').forEach(function(m){if(!m.paused)m.pause();});
+    window.scrollTo(0,0);
+    var cur=navMap[target]||target;
+    document.querySelectorAll('.nav a').forEach(function(a){if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    var active=document.querySelector('.view[data-view="'+target+'"]');
+    requestAnimationFrame(function(){arm(active);tick();});
+  }
+  var hero=document.getElementById('hero');
+  var ticking=false;
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function tick(){
+    ticking=false;if(reduce)return;
+    var vh=innerHeight;
+    if(hero&&hero.offsetParent!==null){
+      var r=hero.getBoundingClientRect();
+      var p=clamp(-r.top/r.height,0,1);
+      hero.querySelector('.c').style.setProperty('--ly',(-60*p).toFixed(1)+'px');
+      var img=hero.querySelector('img,video');
+      if(!root.classList.contains('load')||p>0){img.style.transform='translateY('+(r.height*0.28*p).toFixed(1)+'px) scale('+(1+0.05*p).toFixed(4)+')';}
+    }
+    document.querySelectorAll('[data-parallax]').forEach(function(el){
+      if(el.offsetParent===null)return;
+      var r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;
+      var k=parseFloat(el.dataset.parallax)||.1;var c=(r.top+r.height/2-vh/2);
+      var img=el.querySelector('img');if(img)img.style.setProperty('--py',(-c*k).toFixed(1)+'px');
+    });
+    if(qWords.length&&q.offsetParent!==null){
+      var qr=q.getBoundingClientRect();var qp=clamp((vh*0.9-qr.top)/(vh*0.45),0,1);var n=qWords.length;
+      qWords.forEach(function(w,i){var t=clamp(qp*n-i,0,1);w.style.opacity=(0.2+0.8*t).toFixed(3);});
+    }
+  }
+  var heroImg=hero&&hero.querySelector('img,video');if(reduce&&heroImg&&heroImg.pause)heroImg.pause();
+  if(heroImg)heroImg.addEventListener('animationend',function(){root.classList.remove('load');});
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(tick);}},{passive:true});
+  window.addEventListener('resize',tick);
+  function gradQuote(){if(!q)return;var qb=q.getBoundingClientRect();if(!qb.width)return;q.querySelectorAll('.w').forEach(function(w){var b=w.getBoundingClientRect();w.style.setProperty('--qw',qb.width.toFixed(0)+'px');w.style.setProperty('--qx',(qb.left-b.left).toFixed(0)+'px');});}
+  function fitBrand(){document.querySelectorAll('.foot-brand').forEach(function(b){var w=b.clientWidth;b.querySelectorAll('.fit').forEach(function(t){t.style.fontSize='20px';var rg=document.createRange();rg.selectNodeContents(t);var sw=rg.getBoundingClientRect().width;if(sw)t.style.fontSize=(20*w/sw).toFixed(2)+'px';});});}
+  function fitHero(){var h=document.querySelector('.hero .c h1'),l=document.querySelector('.hero .c .logo:not(.logo-bubble)');if(!h||!l)return;var rg=document.createRange();rg.selectNodeContents(h);var w=rg.getBoundingClientRect().width;if(w)l.style.width=w.toFixed(0)+'px';}
+  function layout(){gradQuote();fitBrand();fitHero();}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+  window.addEventListener('load',layout);window.addEventListener('resize',layout);
+  window.addEventListener('hashchange',function(){show();requestAnimationFrame(layout);});
+
+  var chips=[].slice.call(document.querySelectorAll('.chip')),fields=[].slice.call(document.querySelectorAll('.field'));
+  chips.forEach(function(c){c.addEventListener('click',function(){var f=c.dataset.f;chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});fields.forEach(function(sct){sct.hidden=!(f==='all'||sct.dataset.group===f)});});});
+  var net=document.getElementById('net'),nlist=document.getElementById('links'),ncur=null;
+  function nfocus(k){ncur=k;net.classList.toggle('focus',!!k);nlist.classList.toggle('focus',!!k);var linked={};if(k)linked[k]=1;
+    net.querySelectorAll('.edge').forEach(function(e){var on=k&&(e.dataset.a===k||e.dataset.b===k);e.classList.toggle('on',!!on);if(on){linked[e.dataset.a]=1;linked[e.dataset.b]=1}});
+    net.querySelectorAll('.node').forEach(function(n){n.classList.toggle('on',!!linked[n.dataset.k])});
+    nlist.querySelectorAll('li').forEach(function(l){l.classList.toggle('on',!!(k&&(l.dataset.a===k||l.dataset.b===k)))});}
+  if(net)net.querySelectorAll('.node').forEach(function(n){
+    n.addEventListener('mouseenter',function(){nfocus(n.dataset.k)});n.addEventListener('mouseleave',function(){nfocus(null)});
+    n.addEventListener('focus',function(){nfocus(n.dataset.k)});n.addEventListener('blur',function(){nfocus(null)});
+    n.addEventListener('click',function(){nfocus(ncur===n.dataset.k?null:n.dataset.k)});});
+  show();layout();
+})();
+</script>
+
+<script>(function(){function fit(){document.querySelectorAll('.h-fit').forEach(function(h){h.style.fontSize='';var l=h.querySelector('.fit-line');var p=h.parentElement;if(!l||!p||!p.clientWidth)return;var w=l.getBoundingClientRect().width,c=p.clientWidth;if(w>c){var fs=parseFloat(getComputedStyle(h).fontSize);h.style.fontSize=Math.floor(fs*c/w*0.98)+'px';}});}window.addEventListener('resize',fit);window.addEventListener('hashchange',function(){setTimeout(fit,50)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);window.addEventListener('load',fit);setTimeout(fit,300);})();</script>
+<script>(function(){var b=document.querySelector('.burger'),m=document.getElementById('mnav');if(!b||!m)return;function set(o){b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?b.dataset.close:b.dataset.open);m.hidden=!o;}b.addEventListener('click',function(){set(m.hidden);});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});window.addEventListener('hashchange',function(){set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus();}});window.addEventListener('resize',function(){if(window.innerWidth>=980)set(false);});})();</script><script>
+/* 4:5 films on tablets and phones held upright; desktop and landscape keep 16:9 */
+(function(){var mq=window.matchMedia('(max-width: 1024px) and (orientation: portrait)');
+var vs=[].slice.call(document.querySelectorAll('video[data-v45]'));
+vs.forEach(function(v){var s=v.querySelector('source');v.dataset.v169=s.getAttribute('src');v.dataset.p169=v.getAttribute('poster');});
+var tesla=/Tesla|QtCarBrowser/i.test(navigator.userAgent);
+function apply(){var p=tesla||mq.matches;vs.forEach(function(v){var s=v.querySelector('source'),want=p?v.dataset.v45:v.dataset.v169,f=v.closest('.film');if(f)f.classList.toggle('is45',p);if(s.getAttribute('src')===want)return;
+  var t=v.currentTime||0,run=!v.paused;s.setAttribute('src',want);v.setAttribute('poster',p?v.dataset.p45:v.dataset.p169);v.load();
+  if(t>0.5)v.addEventListener('loadedmetadata',function h(){v.removeEventListener('loadedmetadata',h);try{v.currentTime=Math.min(t,v.duration-0.5);}catch(e){}if(run)v.play().catch(function(){});});});}
+apply();if(mq.addEventListener)mq.addEventListener('change',apply);else if(mq.addListener)mq.addListener(apply);})();
+</script>
+</body></html>

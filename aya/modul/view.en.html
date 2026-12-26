@@ -1,0 +1,106 @@
+<!-- ============ TOKEN ============ -->
+<main class="view sub" data-view="token" hidden>
+  <div class="wrap">
+    <section class="p-head">
+      <div class="crumb tag"><a href="#start">Start</a><span>/</span><a href="#invest">Invest &amp; partner</a><span>/</span><span>AYA tokenised</span></div>
+      <div class="p-intro">
+        <h1 class="rv" style="--d:.06s">AYA <span class="grad">tokenised.</span></h1>
+        <p class="lead rv" style="--d:.12s">A digital stake in AYA Holding, issued through a platform for regulated securities and planned on IOTA. Alongside it, a worldwide community that takes part in decisions as a DAO. Money and votes stay separate.</p>
+        <span class="tk-st open">Draft · not open for subscription</span>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Two rights</span><h2 class="h-l rv">A stake can be bought. <span class="grad">A vote cannot.</span></h2></div></div>
+      <div class="tk-two">
+        <article class="path rv"><h3>AYA stake</h3><span class="ret">For investors</span><p>A token that shares in the economic success of AYA Holding. Legally, it is planned as a security.</p><ul class="list"><li>Transferable, but only between verified holders</li><li>No voting right in the DAO</li><li>You could lose everything you invest</li></ul></article>
+        <article class="path rv" style="--d:.08s"><h3>AYA vote</h3><span class="ret">For members</span><p>One person, one vote. It is tied to your own AYA°DID and helps set the course of AYA.</p><ul class="list"><li>Free and not transferable</li><li>No claim to money</li><li>Open to anyone who proves once that they are a real person</li></ul></article>
+      </div>
+      <p class="small-copy rv" style="margin-top:32px">NECO and AYA OCEAN belong to AYA Commons and are not open to investment. They receive the common-good share of 10% of Holding profits.</p>
+    </section>
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Structure</span><h2 class="h-l rv">Who does <span class="grad">what.</span></h2></div></div>
+      <div class="rows tk-layers rv">
+        <div><b>Issuer: AYA Holding</b><p>Issues the stake and is liable for the documents. Its legal form and the type of security are not decided yet.</p><span class="tk-st open">To be settled</span></div>
+        <div><b>Issuance: tokenforge</b><p>Intended for registration, identity checks, subscription, payment and administration under the AYA brand. There is no agreement yet.</p><span class="tk-st open">Not yet agreed</span></div>
+        <div><b>Network: IOTA</b><p>tokenforge works with Ethereum standards such as ERC-20. Its documentation gives Polygon as an example and does not mention IOTA. IOTA EVM, the Ethereum-compatible layer of IOTA, is a technical fit. Whether tokenforge connects to it is the first question for the provider.</p><span class="tk-st open">To be confirmed</span></div>
+        <div><b>Evidence: IOTA Notarization</b><p>Contracts, reports and resolutions receive a verifiable timestamp. Only the checksum is public, never a personal document.</p><span class="tk-st">Proposal</span></div>
+        <div><b>Identity: AYA°DID</b><p>Identifies members and the DAO. A linked did:iota makes the DAO discoverable on the IOTA network too. It does not replace the identity check the law requires for investors.</p><span class="tk-st">Proposal</span></div>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">The path</span><h2 class="h-l rv">How an investment <span class="grad">would work.</span></h2></div></div>
+      <ol class="tk-steps">
+        <li class="rv"><b>Get informed</b>Read the documents, costs and risks. Everything is open before you enter anything.</li>
+        <li class="rv"><b>Check your country</b>Subscription opens only in countries where the offer is permitted.</li>
+        <li class="rv"><b>Confirm your identity</b>A licensed service checks who you are. AYA stores no copies of ID documents.</li>
+        <li class="rv"><b>Subscribe</b>Sign the contract digitally and pay in euros.</li>
+        <li class="rv"><b>Receive the token</b>In your own wallet or in custody. The register records who owns it.</li>
+        <li class="rv"><b>Stay involved</b>Reports on every milestone, distributions, transfers to other verified holders.</li>
+      </ol>
+    </section>
+  </div>
+  <section class="dark">
+    <div class="bgfill" aria-hidden="true"></div><div class="flare" aria-hidden="true"></div><div class="grainl" aria-hidden="true"></div>
+    <div class="wrap tk-dao">
+      <div style="display:grid;gap:22px;align-content:start">
+        <span class="mono rv">The AYA DAO</span>
+        <h2 class="h-l rv">Open worldwide, <span class="grad">legally anchored.</span></h2>
+        <p>A DAO without a legal form does not reliably protect its members from personal liability. The proposal is therefore an association as its legal body, based in Liechtenstein or Switzerland. It can admit members from all over the world.</p>
+        <ul class="list">
+          <li><b>The DAO decides</b> on the charter, the open protocol, the funds of AYA Commons and the common-good share.</li>
+          <li><b>The Holding decides</b> on contracts, staff and investments. On questions of direction it asks for the DAO’s vote.</li>
+          <li><b>Before implementation</b> the board checks only whether a resolution is lawful. It must publish its reasons for any refusal.</li>
+        </ul>
+        <p>The model is DLT.GREEN GmbH from Austria. There, too, economic participation and votes are separate, and decisions run in three phases: poll, vote, review.</p>
+      </div>
+      <form class="tk-vote" id="tk-vote" data-pass="Passed. The resolution goes to review." data-fail50="Rejected. More than 50% of all votes are needed." data-fail75="Rejected. At least 75% of all votes are needed.">
+        <h3>Try a vote</h3>
+        <p>Abstentions count as votes against. A small group cannot decide anything important on its own.</p>
+        <fieldset><legend>Type of resolution</legend>
+          <label class="r"><input type="radio" name="kind" value="50" checked>Ongoing decision, over 50%</label>
+          <label class="r"><input type="radio" name="kind" value="75">Decision on direction, 75% or more</label></fieldset>
+        <div><label for="tk-y"><span>Yes</span><span><span data-v="yes">58</span>%</span></label><input id="tk-y" name="yes" type="range" min="0" max="100" value="58"></div>
+        <div><label for="tk-n"><span>No</span><span><span data-v="no">20</span>%</span></label><input id="tk-n" name="no" type="range" min="0" max="100" value="20"></div>
+        <p>Abstained or did not vote: <span data-v="abs">22</span>%</p>
+        <div class="tk-bar" aria-hidden="true"><i class="y"></i><i class="n"></i><u></u></div>
+        <output for="tk-y tk-n" aria-live="polite"></output>
+      </form>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">AYA Registry</span><h2 class="h-l rv">One name, <span class="grad">one key.</span></h2></div></div>
+      <div class="tk-two">
+        <div style="display:grid;gap:18px;align-content:start"><p>The DAO receives the address <b>aya://dao</b> and its own AYA°DID. There, anyone can find the statutes, the resolutions and the genuine token address.</p><p>The entry is signed with the DAO’s key, which makes fake offers recognisable. It will be created only once the association exists and has generated the key itself.</p></div>
+        <pre class="tk-code" tabindex="0" aria-label="Planned registry entry">name       dao
+uri        aya://dao
+title      AYA DAO
+kind       org
+ownerDid   did:aya:pq1-…  (open)
+linkedDid  did:iota:0x…   (open)
+signature  ECDSA-P384-SHA512</pre>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head"><div style="display:grid;gap:14px"><span class="mono rv">Before launch</span><h2 class="h-l rv">What must be <span class="grad">settled first.</span></h2></div></div>
+      <div class="rows rv">
+        <div><b>Security</b><p>What form the stake takes and whether it becomes an electronic security under German law (eWpG). Shares in a GmbH are not covered by that law.</p></div>
+        <div><b>Prospectus</b><p>Which documents are required. This depends on the amount, the investors and the countries, and comes before any advertising.</p></div>
+        <div><b>Register and custody</b><p>Who keeps the securities register and who holds tokens in custody. Both need licensed providers.</p></div>
+        <div><b>Technology</b><p>Whether tokenforge, the registrar and the custodian support IOTA EVM. If not, the token starts on another network and IOTA handles evidence and identity.</p></div>
+        <div><b>DAO</b><p>Seat and statutes of the association, data protection and tax.</p></div>
+      </div>
+      <p class="inv-note rv">This page is a concept. It is not an offer of securities or crypto-assets and not an invitation to buy. AYA is not selling any tokens at present. Anyone offering you AYA tokens does not act on our behalf. tokenforge, DLT.GREEN and the IOTA Foundation have neither commissioned nor confirmed this concept.</p>
+      <p class="tk-src" style="margin-top:22px">Sources, as of 26 December 2026: <a href="https://www.tokenforge.io/suite" rel="noopener">tokenforge TokenSuite</a>, <a href="https://docs.tokenforge.io/tokensuite-docs" rel="noopener">TokenSuite documentation</a>, <a href="https://dlt.green/en" rel="noopener">DLT.GREEN</a>, <a href="https://docs.iota.org/developer/iota-evm/" rel="noopener">IOTA EVM</a>, <a href="https://docs.iota.org/developer/iota-notarization/" rel="noopener">IOTA Notarization</a>, <a href="https://docs.iota.org/developer/iota-identity/references/iota-did-method-spec" rel="noopener">did:iota</a>, <a href="https://github.com/HPGHuber/aya/blob/HEAD/AYA-RFC-0001.md" rel="noopener">AYA-RFC-0001</a></p>
+    </section>
+  </div>
+  <section class="kontakt" data-parallax=".08">
+    <img class="k-bg" src="img/h1-perlmutt-tageslicht.jpg" alt="">
+    <div class="k-veil" aria-hidden="true"></div>
+    <div class="wrap k-inner">
+      <span class="k-label rv">Contact</span>
+      <h2 class="k-title rv" style="--d:.08s">Let’s talk<br>about it.</h2>
+      <a class="k-btn rv" style="--d:.16s" href="#kontakt">Arrange a conversation</a>
+    </div>
+  </section>
+</main>

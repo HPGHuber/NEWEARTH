@@ -1,0 +1,12 @@
+# Backup von aya.interiorsphere.com, 25.12.2026
+
+Stand der Live-Seite (Last-Modified 19.12.2026). `SHA256SUMS` listet alle 115 Dateien.
+
+Hier liegen beide Seiten, alle Bilder und Vorschaubilder. Die 47 Videos (464 MB) sind zu groß für Git und stecken nur im vollständigen ZIP `aya-interiorsphere-backup-2026-12-25.zip`, das gesondert übergeben wurde.
+
+Gesichert ist alles, was die Seiten verlinken. Nicht gesichert: Serverkonfiguration, unverlinkte Dateien und die Schriften, die von Google Fonts und Adobe Typekit geladen werden.
+
+- Prüfen, im entpackten ZIP: `sha256sum -c SHA256SUMS`
+- Wiederherstellen: Inhalt des ZIP in das Webverzeichnis hochladen
+
+Die MIT-Lizenz dieses Repositorys gilt nicht für diesen Ordner. Rechte an Texten, Bildern und Filmen bleiben bei den Inhabern.

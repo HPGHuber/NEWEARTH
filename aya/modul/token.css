@@ -1,0 +1,33 @@
+/* AYA tokenisiert */
+.tk-st{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border:1px solid var(--rule);border-radius:999px;color:var(--petrol);white-space:nowrap;justify-self:start;align-self:start}
+.tk-st.open{border-style:dashed;color:#8a4b12;border-color:#c99a6b}
+.tk-two{display:grid;gap:40px 36px}
+@media (min-width:900px){.tk-two{grid-template-columns:1fr 1fr}}
+.tk-layers>div{align-items:start}
+@media (min-width:900px){.tk-layers>div{grid-template-columns:260px 1fr auto!important}}
+.tk-steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:30px 36px}
+@media (min-width:760px){.tk-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.tk-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tk-steps li{counter-increment:s;border-top:2px solid var(--rule);padding-top:18px}
+.tk-steps b{display:block;font-size:19px;margin-bottom:6px}
+.tk-steps b::before{content:counter(s) ". "}
+.tk-dao{display:grid;gap:44px}
+@media (min-width:960px){.tk-dao{grid-template-columns:1fr 1fr;gap:64px}}
+.tk-dao p{color:rgba(233,241,243,.88)}
+.tk-dao .list li::before{background:#9EEAD0}
+.tk-vote{border:1px solid rgba(169,211,216,.35);background:rgba(255,255,255,.04);padding:clamp(20px,3vw,32px);display:grid;gap:20px;align-content:start}
+.tk-vote fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.tk-vote legend{padding:0;margin-bottom:6px;font-weight:700}
+.tk-vote label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:28px}
+.tk-vote label.r{justify-content:flex-start;align-items:center;min-height:44px;flex-wrap:nowrap}
+.tk-vote input[type=range]{width:100%;height:32px;accent-color:#9EEAD0;margin:0}
+.tk-vote input[type=radio]{width:20px;height:20px;accent-color:#9EEAD0;margin:0;flex:none}
+.tk-vote input:focus-visible{outline:2px solid #9EEAD0;outline-offset:3px}
+.tk-bar{position:relative;display:flex;height:22px;background:rgba(255,255,255,.14)}
+.tk-bar i{display:block;height:100%}.tk-bar .y{background:#9EEAD0}.tk-bar .n{background:#F0B9D6}
+.tk-bar u{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff}
+.tk-vote output{font-family:var(--f-display);font-size:clamp(22px,2.2vw,28px);line-height:1.25;color:#fff;min-height:2.5em}
+.tk-src{font-size:15px;color:var(--leise)}
+.tk-src a{color:var(--petrol)}
+.tk-code{font-family:var(--f-mono);font-size:14px;line-height:1.7;overflow-x:auto;margin:0;padding:20px;border:1px solid var(--line);background:#fff}
+.tk-code:focus-visible{outline:2px solid var(--petrol)}
