@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EyeSplash</title>
+<meta name="claude:search" content="EyeSplash is a hands-free painting toy for phones. The front camera follows the viewer's eyes: they look at a spot and blink slowly to throw a splash of paint there, and use the same look-and-blink to move between a home screen, a gallery, spoken phrases and settings. White paper with bold red, yellow and blue fields. Also known as eye tracking, gaze control or blink drawing.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="start" class="screen">
+  <svg class="hero" viewBox="0 0 400 330" role="img" aria-label="An eye with a splash of red paint for an iris">
+    <path fill="#ffc81e" d="M0 0h400v262c-22 6-26 46-42 46s-12-34-34-36-22 20-40 18-18-26-44-26-26 58-46 58-18-52-42-52-26 14-46 12-20-28-40-28-24 24-38 24-14-14-28-12z"/>
+    <path fill="#17130f" d="M22 152C84 60 142 34 204 34s122 34 176 118c-54 74-114 100-176 100S82 226 22 152z"/>
+    <g id="lidArt"><path fill="#fff" d="M48 152C100 82 150 58 204 58s104 26 150 94c-46 56-94 78-150 78S98 208 48 152z"/>
+    <g id="irisArt"></g></g>
+    <path fill="none" stroke="#17130f" stroke-width="13" stroke-linecap="round" d="M72 72 50 44M128 38 114 8M204 24V-8M282 38l14-30M340 74l24-28"/>
+  </svg>
+  <div class="copy">
+    <h1>EyeSplash</h1>
+    <p>Look at a spot. Close your eyes for a moment. Paint lands where you looked.</p>
+    <button id="go" class="main">Start with my eyes</button>
+    <button id="demo" class="plain">Try it with a finger or mouse</button>
+    <p class="small">Prop the phone at eye height, 30 cm away, with light on your face. The camera picture is read on this device only: it isn't saved or sent anywhere.</p>
+    <p id="problem" role="alert" hidden></p>
+  </div>
+</main>
+
+<section id="setup" class="screen" hidden>
+  <video id="video" playsinline muted></video>
+  <div id="oval"></div>
+  <div id="setupText"><h2 id="setupTitle"></h2><p id="setupHint"></p><progress id="load" max="1" value="0"></progress></div>
+  <div id="dot" hidden></div>
+</section>
+
+<section id="grid" class="screen" hidden><header><h2 id="gridTitle"></h2><p id="gridHint"></p></header><div id="cells"></div></section>
+
+<section id="paint" class="screen" hidden>
+  <canvas id="paper"></canvas><canvas id="wet"></canvas>
+  <p id="paintHint"></p>
+  <div id="bar"></div>
+</section>
+
+<div id="cursor" hidden><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24"/><circle id="ring" cx="30" cy="30" r="24" pathLength="1"/></svg></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
